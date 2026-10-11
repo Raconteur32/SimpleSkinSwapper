@@ -58,11 +58,16 @@ class TextureLifecycleTest {
     }
 
     @Test
-    fun `a refused duplicate writes nothing`() {
+    fun `a refused duplicate writes nothing and rewrites no texture`() {
         val png = tinyPng(0xFF112233.toInt())
-        assertNotNull(lifecycle().createSkin(png, SkinRecord.MODEL_SLIM, "First"))
+        val first = lifecycle().createSkin(png, SkinRecord.MODEL_SLIM, "First")!!
+        val before = Files.readAllBytes(dir.resolve(first.file))
+
         assertNull(lifecycle().createSkin(png, SkinRecord.MODEL_SLIM, "Second"))
         assertEquals(1, pngFiles().size)
+        // the existing texture file keeps its exact bytes and identity
+        assertEquals(before.toList(), Files.readAllBytes(dir.resolve(first.file)).toList())
+        assertEquals(first.file, lifecycle().findExisting(png, SkinRecord.MODEL_SLIM)!!.file)
     }
 
     @Test

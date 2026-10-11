@@ -1,6 +1,8 @@
 package fr.raconteur.simpleskinswapper.gui
 
 import fr.raconteur.simpleskinswapper.SimpleSkinSwapper
+import java.awt.image.BufferedImage
+import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.IOException
 import javax.imageio.ImageIO
@@ -25,13 +27,29 @@ object SkinUtils {
     fun detectSkinType(skinFile: File): SkinType {
         return try {
             val image = ImageIO.read(skinFile) ?: return SkinType.CLASSIC
-            val pixel = image.getRGB(50, 19)
-            val alpha = (pixel shr 24) and 0xFF
-            if (alpha == 0x00) SkinType.SLIM else SkinType.CLASSIC
+            detectFrom(image)
         } catch (e: IOException) {
             SimpleSkinSwapper.LOGGER.warn("Failed to detect skin type for {}: {}", skinFile.name, e.message)
             SkinType.CLASSIC
         }
+    }
+
+    /** Same detection from raw PNG bytes (drop ingestion has no file to open). */
+    @JvmStatic
+    fun detectSkinType(skinPng: ByteArray): SkinType {
+        return try {
+            val image = ImageIO.read(ByteArrayInputStream(skinPng)) ?: return SkinType.CLASSIC
+            detectFrom(image)
+        } catch (e: IOException) {
+            SimpleSkinSwapper.LOGGER.warn("Failed to detect skin type from bytes: {}", e.message)
+            SkinType.CLASSIC
+        }
+    }
+
+    private fun detectFrom(image: BufferedImage): SkinType {
+        val pixel = image.getRGB(50, 19)
+        val alpha = (pixel shr 24) and 0xFF
+        return if (alpha == 0x00) SkinType.SLIM else SkinType.CLASSIC
     }
 
 }

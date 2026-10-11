@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants
 import fr.raconteur.simpleskinswapper.SimpleSkinSwapperClient
 import fr.raconteur.simpleskinswapper.config.AllSkinsWheelMode
 import fr.raconteur.simpleskinswapper.config.SimpleSkinSwapperConfig
+import fr.raconteur.simpleskinswapper.gui.library.LibraryReconcile
 import fr.raconteur.simpleskinswapper.gui.library.SkinCategories
 import fr.raconteur.simpleskinswapper.library.LibraryCategory
 import fr.raconteur.simpleskinswapper.library.SkinRecords
@@ -28,6 +29,13 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 class SkinWheelScreen(private val parent: Screen?) : Screen(Component.empty()) {
+
+    init {
+        // The wheel is a reconciliation trigger like the library screen: external drops
+        // (and the SkinShuffle import) land before the composition reads the registry.
+        // No watcher here — the screen is transient; the next open reconciles again.
+        LibraryReconcile.run()
+    }
 
     /** Owner of a wheel: a library category, or the all-skins pseudo-group. */
     private sealed interface WheelOwner {

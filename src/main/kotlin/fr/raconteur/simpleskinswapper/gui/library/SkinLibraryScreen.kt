@@ -52,7 +52,6 @@ import fr.raconteur.simpleskinswapper.library.SkinRecord
 import fr.raconteur.simpleskinswapper.library.SkinCategoryPalette
 import fr.raconteur.simpleskinswapper.library.SkinRecords
 import fr.raconteur.simpleskinswapper.library.SkinLifecycle
-import fr.raconteur.simpleskinswapper.library.LibraryServices
 
 /**
  * Category-based skin library: a vertical category tab strip on the left (pinned "All skins"
@@ -126,7 +125,7 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
 
     override fun init() {
         super.init()
-        migrateLegacyLibraryIfNeeded()
+        reconcileLibraryIfNeeded()
         reloadView()
         initBandAndFooter()
         rebuildCards()
@@ -287,10 +286,11 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
         return fresh
     }
 
-    /** One-shot legacy migration, then pruning of skins whose texture vanished externally. */
-    private fun migrateLegacyLibraryIfNeeded() {
-        LibraryServices.migrator.migrate()
-        for (id in SkinLifecycle.pruneMissingTextures()) SkinCategories.removeEverywhere(id)
+    /** One reconciliation pass: legacy migration, external-drop sweep, external-deletion
+     *  pruning. The sweep's root writes are marked on the watcher BEFORE the next
+     *  pollChanges() drain, or the sweep would re-trigger its own refresh forever. */
+    private fun reconcileLibraryIfNeeded() {
+        for (name in LibraryReconcile.run()) watcher.markSelfTriggered(name)
     }
 
     /** Band widgets, page footer and the category-creation button under the tab strip. */

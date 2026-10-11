@@ -19,8 +19,8 @@ class LibraryFileWatcher(private val onSkinsChanged: () -> Unit) {
     private val selfTriggeredFiles = HashMap<String, Long>()
     private var watchService: WatchService? = null
 
-    fun start() {
-        val skinsDir = FabricLoader.getInstance().gameDir.resolve("skins")
+    /** Starts watching [skinsDir]; production resolves the game's skins folder. */
+    fun start(skinsDir: Path = FabricLoader.getInstance().gameDir.resolve("skins")) {
         try {
             val service = FileSystems.getDefault().newWatchService()
             skinsDir.register(

@@ -36,8 +36,6 @@ class LibraryMigrator(
     @Serializable
     internal data class LegacyCategoriesDto(val categories: List<LegacyCategoryDto>? = null)
 
-    private val userFilesDir: Path get() = env.skinsDir().resolve(USER_FILES)
-
     /** True when legacy data is present and not yet migrated. */
     fun isNeeded(): Boolean {
         if (Files.exists(env.skinsDir().resolve("skins.json"))) return false
@@ -81,21 +79,8 @@ class LibraryMigrator(
         return skinIdByFile.size
     }
 
-    /** Moves the original into `User Files/`, never overwriting an existing namesake;
-     *  returns the preserved copy's path. */
-    private fun preserveOriginal(original: Path): Path {
-        Files.createDirectories(userFilesDir)
-        val name = original.fileName.toString()
-        var target = userFilesDir.resolve(name)
-        var i = 2
-        while (Files.exists(target)) {
-            val base = if (name.endsWith(".png")) name.removeSuffix(".png") else name
-            target = userFilesDir.resolve("$base ($i).png")
-            i++
-        }
-        Files.move(original, target)
-        return target
-    }
+    /** Moves the original into `User Files/` via [UserFiles.preserve]. */
+    private fun preserveOriginal(original: Path): Path = UserFiles.preserve(env.skinsDir(), original)
 
     private fun migrateCategories(skinIdByFile: Map<String, String>) {
         val legacyFile = env.skinsDir().resolve("categories.json")
@@ -146,9 +131,5 @@ class LibraryMigrator(
             serializer = MapSerializer(String.serializer(), String.serializer()),
             fresh = { linkedMapOf() },
         ).load()
-    }
-
-    companion object {
-        const val USER_FILES = "User Files"
     }
 }

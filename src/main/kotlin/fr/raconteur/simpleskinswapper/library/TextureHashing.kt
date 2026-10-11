@@ -29,12 +29,25 @@ object TextureHashing {
      *  bytes, row-major. Encoding, palette and metadata are intentionally ignored.
      *  Returns null when the bytes are not a decodable image. */
     @JvmStatic
-    fun canonicalPixels(png: ByteArray): ByteArray? {
-        val image: BufferedImage = try {
-            ImageIO.read(ByteArrayInputStream(png))
-        } catch (_: Exception) {
-            null
-        } ?: return null
+    fun canonicalPixels(png: ByteArray): ByteArray? = decode(png)?.let(::canonicalValue)
+
+    /** Canonical value of a SKIN texture: like [canonicalPixels] but the image must have
+     *  the Minecraft skin layout — 64×64, or the legacy 64×32. Returns null otherwise
+     *  (undecodable bytes and wrong dimensions both yield null). */
+    @JvmStatic
+    fun canonicalSkinPixels(png: ByteArray): ByteArray? {
+        val image = decode(png) ?: return null
+        if (image.width != 64 || (image.height != 64 && image.height != 32)) return null
+        return canonicalValue(image)
+    }
+
+    private fun decode(png: ByteArray): BufferedImage? = try {
+        ImageIO.read(ByteArrayInputStream(png))
+    } catch (_: Exception) {
+        null
+    }
+
+    private fun canonicalValue(image: BufferedImage): ByteArray {
         val argb = image.getRGB(0, 0, image.width, image.height, null, 0, image.width)
         val out = ByteArray(argb.size * 4)
         for (i in argb.indices) {
