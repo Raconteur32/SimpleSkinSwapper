@@ -3,8 +3,7 @@ package fr.raconteur.simpleskinswapper
 import com.mojang.blaze3d.platform.InputConstants
 import fr.raconteur.simpleskinswapper.changeskin.StartupSkinSync
 import fr.raconteur.simpleskinswapper.gui.library.SkinLibraryScreen
-import fr.raconteur.simpleskinswapper.gui.SkinShuffleImporter
-import fr.raconteur.simpleskinswapper.gui.SkinWheelScreen
+import fr.raconteur.simpleskinswapper.gui.wheel.SkinWheelScreen
 import fr.raconteur.simpleskinswapper.networking.SkinShuffleCompat
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents

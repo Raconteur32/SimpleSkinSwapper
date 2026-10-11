@@ -82,16 +82,39 @@ class ArchitectureTest {
     }
 
     /** The GUI layers go through the swap runtime for anything remote — no direct
-     *  networking import from gui/gui.library/gui.config (true today, keep it that way). */
+     *  networking import from gui/gui.library/gui.config/gui.wheel (true today, keep it
+     *  that way). */
     @Test
     fun `gui never talks to networking directly`() {
         scope.files.assertTrue { file ->
             val pkg = file.packagee?.name
             val inGui = pkg == "fr.raconteur.simpleskinswapper.gui" ||
                 pkg == "fr.raconteur.simpleskinswapper.gui.library" ||
-                pkg == "fr.raconteur.simpleskinswapper.gui.config"
+                pkg == "fr.raconteur.simpleskinswapper.gui.config" ||
+                pkg == "fr.raconteur.simpleskinswapper.gui.wheel"
             !inGui || !file.hasImport { import -> import.name.startsWith("fr.raconteur.simpleskinswapper.networking") }
         }
+    }
+
+    /** The package set is closed (atlas §1). A new package — or a file drifting into the
+     *  wrong one, like the bootstrap shell that sat under gui until the 2026-10-11
+     *  placement audit — is a deliberate structure decision: extend this allowlist AND
+     *  docs/atlas.md together. Root package files carry packagee == null. */
+    @Test
+    fun `packages stay within the documented set`() {
+        val documented = setOf(
+            "fr.raconteur.simpleskinswapper",
+            "fr.raconteur.simpleskinswapper.data",
+            "fr.raconteur.simpleskinswapper.library",
+            "fr.raconteur.simpleskinswapper.networking",
+            "fr.raconteur.simpleskinswapper.config",
+            "fr.raconteur.simpleskinswapper.changeskin",
+            "fr.raconteur.simpleskinswapper.gui",
+            "fr.raconteur.simpleskinswapper.gui.library",
+            "fr.raconteur.simpleskinswapper.gui.config",
+            "fr.raconteur.simpleskinswapper.gui.wheel",
+        )
+        scope.files.assertTrue { it.packagee?.name?.let { name -> name in documented } ?: true }
     }
 
     /** Review checklist "overlay lifecycle": full-screen overlays must share the

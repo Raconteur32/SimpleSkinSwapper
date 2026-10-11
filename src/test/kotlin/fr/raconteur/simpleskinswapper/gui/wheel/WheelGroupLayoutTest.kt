@@ -1,4 +1,4 @@
-package fr.raconteur.simpleskinswapper.gui
+package fr.raconteur.simpleskinswapper.gui.wheel
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse

@@ -1,6 +1,6 @@
 # Code Atlas
 
-> **As of** 2026-09-26, after `skinutils-split`, version key `26.3` active.
+> **As of** 2026-10-11, after the placement audit, version key `26.3` active.
 > Regenerate: agent session over the source (imports, `grep -c "//? if"`, `scripts/hotspots.sh`).
 > Workflow notes in `DEV.md` — Atlas. Diagrams are Mermaid: rendered on GitHub, readable as text.
 
@@ -12,14 +12,16 @@ Stonecutter targets (`1.21.11`, `26.1.2`, `26.2`, `26.3`). ~7 400 lines + 5 Java
 ## 1. Package map
 
 Edges below are real `import` counts (root-package helpers `PlayerMessaging.kt`,
-`SimpleSkinSwapperClient.kt` folded into `(root)`). Arrow weight = number of distinct imports.
+`SimpleSkinSwapperClient.kt`, `SkinShuffleImporter.kt` folded into `(root)`). Arrow weight =
+number of distinct imports.
 
 ```mermaid
 flowchart LR
     subgraph guiTop["gui (top layer)"]
-        gui["gui<br/>wheel, renderer, preview cache"]
+        gui["gui<br/>shared render, entries, preview cache"]
         guilib["gui/library<br/>library screen + overlays"]
         guicfg["gui/config<br/>YACL screen + server command UI"]
+        guiwheel["gui/wheel<br/>wheel screen + radial layout"]
     end
     subgraph core["core"]
         changeskin["changeskin<br/>swap runtime + state machine"]
@@ -29,6 +31,7 @@ flowchart LR
         data["data<br/>JsonFileStore, env paths"]
     end
     gui <--> guilib
+    guiwheel -->|"3"| gui
     guilib -->|"14"| gui
     gui -->|"1"| guilib
     guicfg -->|"6"| config
@@ -50,6 +53,11 @@ Read of the layering:
   (was the cause of four back-edges), `LibraryFacades` (`LibraryServices`, `SkinRecords`,
   `SkinLifecycle`) and `SkinCategoryPalette` moved to `library` (were core wiring consumed
   by `changeskin` from under the GUI package).
+- Resolved by the **placement audit** (2026-10-11): `SkinShuffleImporter` moved from `gui`
+  to the root package (Fabric bootstrap shell, not GUI), `gui/wheel` created
+  (`SkinWheelScreen` + `WheelGroupLayout`), orphan `mixin/client/` directory deleted.
+  The package set is now frozen by a Konsist rule (`packages stay within the documented
+  set`) — a new package is a deliberate decision recorded here.
 - Entry points: keybinds in `SimpleSkinSwapperClient` (library screen, wheel), mixins add menu
   buttons (`MixinTitleScreen`, `MixinGameMenuScreen`), ModMenu/YACL for config. Mixins:
   `MixinPlayer`, `AbstractClientPlayerAccessor`, `MixinClientPlayNetworkHandler`.

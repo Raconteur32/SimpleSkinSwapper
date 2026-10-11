@@ -1,7 +1,10 @@
-package fr.raconteur.simpleskinswapper.gui
+package fr.raconteur.simpleskinswapper.gui.wheel
 
 import com.mojang.blaze3d.platform.InputConstants
 import fr.raconteur.simpleskinswapper.SimpleSkinSwapperClient
+import fr.raconteur.simpleskinswapper.gui.SectorFillRenderState
+import fr.raconteur.simpleskinswapper.gui.SkinEntry
+import fr.raconteur.simpleskinswapper.gui.SkinRenderer
 import fr.raconteur.simpleskinswapper.config.AllSkinsWheelMode
 import fr.raconteur.simpleskinswapper.config.SimpleSkinSwapperConfig
 import fr.raconteur.simpleskinswapper.gui.library.LibraryReconcile

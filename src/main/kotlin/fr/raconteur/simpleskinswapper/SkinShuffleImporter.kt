@@ -1,6 +1,5 @@
-package fr.raconteur.simpleskinswapper.gui
+package fr.raconteur.simpleskinswapper
 
-import fr.raconteur.simpleskinswapper.SimpleSkinSwapper
 import fr.raconteur.simpleskinswapper.library.SkinShuffleImport
 import net.fabricmc.loader.api.FabricLoader
 import java.io.IOException

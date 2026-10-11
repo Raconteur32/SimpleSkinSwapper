@@ -1,4 +1,4 @@
-package fr.raconteur.simpleskinswapper.gui
+package fr.raconteur.simpleskinswapper.gui.wheel
 
 import kotlin.math.PI
 import kotlin.math.abs
