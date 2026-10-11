@@ -4,7 +4,7 @@ import dev.isxander.yacl3.api.utils.Dimension
 import dev.isxander.yacl3.gui.AbstractWidget
 import dev.isxander.yacl3.gui.OptionListWidget
 import dev.isxander.yacl3.gui.controllers.ListEntryWidget
-import fr.raconteur.simpleskinswapper.config.ServerCommand
+import fr.raconteur.simpleskinswapper.config.ServerCommandEntry
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.EditBox
 import net.minecraft.client.gui.components.events.GuiEventListener
@@ -56,7 +56,7 @@ class ServerCommandControllerElement(
 
     /** Pushes the current field contents to the option as a new pending value. */
     private fun push() {
-        control.option().requestSet(ServerCommand(addressBox.value, commandBox.value))
+        control.option().requestSet(ServerCommandEntry(addressBox.value, commandBox.value))
     }
 
     override fun setDimension(dim: Dimension<Int>) {

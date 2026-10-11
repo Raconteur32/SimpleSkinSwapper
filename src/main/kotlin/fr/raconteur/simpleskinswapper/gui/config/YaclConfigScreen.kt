@@ -11,7 +11,7 @@ import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder
 import fr.raconteur.simpleskinswapper.config.AllSkinsWheelMode
 import fr.raconteur.simpleskinswapper.config.ButtonSide
-import fr.raconteur.simpleskinswapper.config.ServerCommand
+import fr.raconteur.simpleskinswapper.config.ServerCommandEntry
 import fr.raconteur.simpleskinswapper.config.SimpleSkinSwapperConfig
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.Screen
@@ -27,14 +27,14 @@ object YaclConfigScreen {
     fun create(parent: Screen?): Screen {
         val config = SimpleSkinSwapperConfig.get()
         val currentServerAddress = Minecraft.getInstance().currentServer?.ip
-        var staged = config.toServerCommandList(currentServerAddress)
+        var staged = config.toServerCommandEntries(currentServerAddress)
 
         return YetAnotherConfigLib.createBuilder()
             .title(Component.translatable("simpleskinswapper.config.title"))
             .category(buildOptionsCategory(config))
             .category(buildServersCategory({ staged }, { staged = it.toMutableList() }))
             .save {
-                config.applyServerCommandList(staged)
+                config.applyServerCommandEntries(staged)
                 SimpleSkinSwapperConfig.save()
             }
             .build()
@@ -136,13 +136,13 @@ object YaclConfigScreen {
 
     /** Per-server skin commands list, staged until save. */
     private fun buildServersCategory(
-        getStaged: () -> List<ServerCommand>,
-        setStaged: (List<ServerCommand>) -> Unit
+        getStaged: () -> List<ServerCommandEntry>,
+        setStaged: (List<ServerCommandEntry>) -> Unit
     ): ConfigCategory =
         ConfigCategory.createBuilder()
             .name(Component.translatable("simpleskinswapper.config.category.servers"))
             .option(
-                ListOption.createBuilder<ServerCommand>()
+                ListOption.createBuilder<ServerCommandEntry>()
                     .name(Component.translatable("simpleskinswapper.config.server_commands"))
                     .description(
                         OptionDescription.of(
@@ -155,7 +155,7 @@ object YaclConfigScreen {
                         { newList -> setStaged(newList) }
                     )
                     .controller { option -> ServerCommandControllerBuilder.create(option) }
-                    .initial(ServerCommand("", ""))
+                    .initial(ServerCommandEntry("", ""))
                     .build()
             )
             .build()

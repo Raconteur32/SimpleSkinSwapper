@@ -74,14 +74,14 @@ class SimpleSkinSwapperConfig {
      * When connected to a server, its entry comes first — proposed with an
      * empty command if it has none configured yet.
      */
-    fun toServerCommandList(currentServerAddress: String?): MutableList<ServerCommand> {
+    fun toServerCommandEntries(currentServerAddress: String?): MutableList<ServerCommandEntry> {
         val commands = serverCommands ?: emptyMap()
-        val list = mutableListOf<ServerCommand>()
+        val list = mutableListOf<ServerCommandEntry>()
         if (currentServerAddress != null) {
-            list.add(ServerCommand(currentServerAddress, commands[currentServerAddress] ?: ""))
+            list.add(ServerCommandEntry(currentServerAddress, commands[currentServerAddress] ?: ""))
         }
         commands.forEach { (address, command) ->
-            if (address != currentServerAddress) list.add(ServerCommand(address, command))
+            if (address != currentServerAddress) list.add(ServerCommandEntry(address, command))
         }
         return list
     }
@@ -90,7 +90,7 @@ class SimpleSkinSwapperConfig {
      * Applies the edited list back to the config: entries with a blank address or
      * a blank command are dropped; on duplicate addresses the last occurrence wins.
      */
-    fun applyServerCommandList(entries: List<ServerCommand>) {
+    fun applyServerCommandEntries(entries: List<ServerCommandEntry>) {
         val map = LinkedHashMap<String, String>()
         for (entry in entries) {
             val address = entry.address.trim()
