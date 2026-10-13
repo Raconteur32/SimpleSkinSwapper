@@ -1,7 +1,7 @@
 package fr.raconteur.simpleskinswapper.changeskin
 
 import com.mojang.authlib.properties.Property
-import fr.raconteur.simpleskinswapper.SimpleSkinSwapper
+import fr.raconteur.simpleskinswapper.ModLog
 import fr.raconteur.simpleskinswapper.data.JsonFileStore
 import fr.raconteur.simpleskinswapper.SkinType
 import kotlinx.serialization.Serializable
@@ -74,6 +74,6 @@ object SelectedSkinStore {
         val dto = store.load()
         val value = dto.value ?: return
         selectedProperty = Property("textures", value, dto.signature)
-        SimpleSkinSwapper.LOGGER.info("SelectedSkinStore: loaded selected skin.")
+        ModLog.LOGGER.info("SelectedSkinStore: loaded selected skin.")
     }
 }

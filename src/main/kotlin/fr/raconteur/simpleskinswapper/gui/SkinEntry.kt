@@ -1,6 +1,6 @@
 package fr.raconteur.simpleskinswapper.gui
 
-import fr.raconteur.simpleskinswapper.SimpleSkinSwapper
+import fr.raconteur.simpleskinswapper.ModLog
 import fr.raconteur.simpleskinswapper.SkinTextureLoader
 import fr.raconteur.simpleskinswapper.library.SkinRecord
 import net.fabricmc.loader.api.FabricLoader
@@ -70,7 +70,7 @@ class SkinEntry(@JvmField var file: File) {
 
         SkinTextureLoader.loadSkinTextureAsync(file, key) { id ->
             this.textureId = id
-            SimpleSkinSwapper.LOGGER.debug("Loaded skin entry texture: {}", file.name)
+            ModLog.LOGGER.debug("Loaded skin entry texture: {}", file.name)
         }
     }
 

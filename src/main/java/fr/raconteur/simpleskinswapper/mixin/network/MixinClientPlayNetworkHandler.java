@@ -1,7 +1,7 @@
 package fr.raconteur.simpleskinswapper.mixin.network;
 
 import com.mojang.authlib.properties.Property;
-import fr.raconteur.simpleskinswapper.SimpleSkinSwapper;
+import fr.raconteur.simpleskinswapper.ModLog;
 import fr.raconteur.simpleskinswapper.changeskin.SkinChangeManager;
 import fr.raconteur.simpleskinswapper.changeskin.SkinSwapperState;
 import fr.raconteur.simpleskinswapper.mixin.player.AbstractClientPlayerAccessor;
@@ -38,7 +38,7 @@ public class MixinClientPlayNetworkHandler {
         // so the player entity picks up the new GameProfile with the updated skin texture.
         if (SkinShuffleCompat.consumeAwaitingSkinRefresh()) {
             ((AbstractClientPlayerAccessor) localPlayer).simpleSkinSwapper$setPlayerInfo(null);
-            SimpleSkinSwapper.LOGGER.info("[SkinSwap] PlayerInfo cache cleared — skin will reload.");
+            ModLog.LOGGER.info("[SkinSwap] PlayerInfo cache cleared — skin will reload.");
             return;
         }
 
@@ -68,12 +68,12 @@ public class MixinClientPlayNetworkHandler {
 
         if (pendingTextureValue.equals(currentTextureValue)) {
             // Texture unchanged — server hasn't applied the skin yet, retry
-            SimpleSkinSwapper.LOGGER.info("[SkinSwap] Texture unchanged after server command, retrying (attempt {}).",
+            ModLog.LOGGER.info("[SkinSwap] Texture unchanged after server command, retrying (attempt {}).",
                     SkinChangeManager.commandAttempt + 1);
             SkinChangeManager.sendServerCommandIfNeeded(SkinChangeManager.commandAttempt + 1);
         } else {
             // Texture changed — skin successfully applied
-            SimpleSkinSwapper.LOGGER.info("[SkinSwap] Skin texture updated by server.");
+            ModLog.LOGGER.info("[SkinSwap] Skin texture updated by server.");
             SkinChangeManager.pendingCommandTextureValue = null;
             SkinSwapperState.endSwap();
             localPlayer.sendSystemMessage(

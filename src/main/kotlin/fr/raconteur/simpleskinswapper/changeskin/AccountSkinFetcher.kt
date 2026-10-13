@@ -2,7 +2,7 @@ package fr.raconteur.simpleskinswapper.changeskin
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
-import fr.raconteur.simpleskinswapper.SimpleSkinSwapper
+import fr.raconteur.simpleskinswapper.ModLog
 import fr.raconteur.simpleskinswapper.SkinType
 import net.minecraft.client.Minecraft
 import java.io.File
@@ -76,7 +76,7 @@ object AccountSkinFetcher {
             val file = destination.toFile()
             client.execute { onSuccess.accept(file, model) }
         } catch (e: IOException) {
-            SimpleSkinSwapper.LOGGER.warn("AccountSkinFetcher failed: {}", e.message)
+            ModLog.LOGGER.warn("AccountSkinFetcher failed: {}", e.message)
             client.execute(onFailure)
         }
     }
@@ -94,13 +94,13 @@ object AccountSkinFetcher {
                 )
             )
         } catch (e: IOException) {
-            SimpleSkinSwapper.LOGGER.warn("AccountSkinFetcher: username lookup failed", e)
+            ModLog.LOGGER.warn("AccountSkinFetcher: username lookup failed", e)
             null
         } catch (e: SerializationException) {
-            SimpleSkinSwapper.LOGGER.warn("AccountSkinFetcher: username lookup failed", e)
+            ModLog.LOGGER.warn("AccountSkinFetcher: username lookup failed", e)
             null
         } catch (e: IllegalArgumentException) {
-            SimpleSkinSwapper.LOGGER.warn("AccountSkinFetcher: username lookup failed", e)
+            ModLog.LOGGER.warn("AccountSkinFetcher: username lookup failed", e)
             null
         }
     }

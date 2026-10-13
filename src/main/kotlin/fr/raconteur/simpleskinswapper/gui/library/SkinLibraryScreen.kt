@@ -1,7 +1,7 @@
 package fr.raconteur.simpleskinswapper.gui.library
 
 import com.mojang.blaze3d.platform.InputConstants
-import fr.raconteur.simpleskinswapper.SimpleSkinSwapper
+import fr.raconteur.simpleskinswapper.ModLog
 import fr.raconteur.simpleskinswapper.config.SimpleSkinSwapperConfig
 import fr.raconteur.simpleskinswapper.gui.EdgeSafeButtonWidget
 import fr.raconteur.simpleskinswapper.gui.SkinEntry
@@ -453,7 +453,7 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
         val bytes = try {
             Files.readAllBytes(source.toPath())
         } catch (e: IOException) {
-            SimpleSkinSwapper.LOGGER.warn("Could not read staged skin: {}", e.message)
+            ModLog.LOGGER.warn("Could not read staged skin: {}", e.message)
             return AddSkinResult.Unreadable
         }
         val existing = SkinLifecycle.findExisting(bytes, type.mojangVariant)

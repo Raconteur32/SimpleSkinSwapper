@@ -4,7 +4,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import com.mojang.authlib.properties.Property
-import fr.raconteur.simpleskinswapper.SimpleSkinSwapper
+import fr.raconteur.simpleskinswapper.ModLog
 import fr.raconteur.simpleskinswapper.SkinTextureLoader
 import fr.raconteur.simpleskinswapper.SkinType
 import fr.raconteur.simpleskinswapper.library.SkinLifecycle
@@ -66,17 +66,17 @@ object StartupSkinSync {
 
             val mojangUrl = extractSkinUrl(mojangProperty.value())
             if (mojangUrl == null) {
-                SimpleSkinSwapper.LOGGER.warn("StartupSkinSync: could not extract skin URL from Mojang response.")
+                ModLog.LOGGER.warn("StartupSkinSync: could not extract skin URL from Mojang response.")
                 return
             }
 
             val stored = SelectedSkinStore.get()
             val storedUrl = stored.map { extractSkinUrl(it.value()) }.orElse(null)
             if (mojangUrl != storedUrl) {
-                SimpleSkinSwapper.LOGGER.info("StartupSkinSync: skin mismatch, updating stored selection.")
+                ModLog.LOGGER.info("StartupSkinSync: skin mismatch, updating stored selection.")
                 SelectedSkinStore.set(mojangProperty)
             } else {
-                SimpleSkinSwapper.LOGGER.info("StartupSkinSync: stored selection matches Mojang skin.")
+                ModLog.LOGGER.info("StartupSkinSync: stored selection matches Mojang skin.")
             }
 
             // The library mirrors the online skin: match by canonical texture hash through
@@ -86,17 +86,17 @@ object StartupSkinSync {
             val skinBytes = downloadUrl(mojangUrl) ?: return
 
             findRegistryMatch(skinBytes, mojangSkinType)?.let { record ->
-                SimpleSkinSwapper.LOGGER.info("StartupSkinSync: matched local skin {}.", record.name)
+                ModLog.LOGGER.info("StartupSkinSync: matched local skin {}.", record.name)
                 loadPreview(record.file, mojangSkinType)
                 return
             }
 
             val created = SkinLifecycle.createSkin(skinBytes, mojangSkinType.mojangVariant, client.user.name)
             if (created == null) {
-                SimpleSkinSwapper.LOGGER.warn("StartupSkinSync: online skin could not be ingested (undecodable).")
+                ModLog.LOGGER.warn("StartupSkinSync: online skin could not be ingested (undecodable).")
                 return
             }
-            SimpleSkinSwapper.LOGGER.info("StartupSkinSync: ingested the online skin as {}.", created.file)
+            ModLog.LOGGER.info("StartupSkinSync: ingested the online skin as {}.", created.file)
 
             val outFile = FabricLoader.getInstance().gameDir.resolve("skins").resolve(created.file).toFile()
             val hash = MineSkinCache.fileHash(outFile)
@@ -106,7 +106,7 @@ object StartupSkinSync {
             }
             loadPreview(created.file, mojangSkinType)
         } catch (e: Exception) {
-            SimpleSkinSwapper.LOGGER.warn("StartupSkinSync failed: {}", e.message)
+            ModLog.LOGGER.warn("StartupSkinSync failed: {}", e.message)
         }
     }
 
@@ -117,7 +117,7 @@ object StartupSkinSync {
             val req = HttpRequest.newBuilder(uri).GET().build()
             val resp = HTTP.send(req, HttpResponse.BodyHandlers.ofString())
             if (resp.statusCode() != 200) {
-                SimpleSkinSwapper.LOGGER.warn("StartupSkinSync: Mojang profile HTTP {}.", resp.statusCode())
+                ModLog.LOGGER.warn("StartupSkinSync: Mojang profile HTTP {}.", resp.statusCode())
                 return null
             }
             val prop = json.decodeFromString(MojangProfileDto.serializer(), resp.body())
@@ -125,10 +125,10 @@ object StartupSkinSync {
                 ?.firstOrNull { it.name == "textures" && it.value != null } ?: return null
             return Property("textures", prop.value, prop.signature)
         } catch (e: IOException) {
-            SimpleSkinSwapper.LOGGER.warn("StartupSkinSync: fetchMojangProperty failed", e)
+            ModLog.LOGGER.warn("StartupSkinSync: fetchMojangProperty failed", e)
             return null
         } catch (e: SerializationException) {
-            SimpleSkinSwapper.LOGGER.warn("StartupSkinSync: fetchMojangProperty failed", e)
+            ModLog.LOGGER.warn("StartupSkinSync: fetchMojangProperty failed", e)
             return null
         }
     }
@@ -184,9 +184,9 @@ object StartupSkinSync {
             val req = HttpRequest.newBuilder(URI.create(url)).GET().build()
             val resp = HTTP.send(req, HttpResponse.BodyHandlers.ofByteArray())
             if (resp.statusCode() == 200) return resp.body()
-            SimpleSkinSwapper.LOGGER.warn("StartupSkinSync: download HTTP {}.", resp.statusCode())
+            ModLog.LOGGER.warn("StartupSkinSync: download HTTP {}.", resp.statusCode())
         } catch (e: IOException) {
-            SimpleSkinSwapper.LOGGER.warn("StartupSkinSync: download failed", e)
+            ModLog.LOGGER.warn("StartupSkinSync: download failed", e)
         }
         return null
     }

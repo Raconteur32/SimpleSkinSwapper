@@ -1,6 +1,6 @@
 package fr.raconteur.simpleskinswapper.gui
 
-import fr.raconteur.simpleskinswapper.SimpleSkinSwapper
+import fr.raconteur.simpleskinswapper.ModLog
 import java.awt.image.BufferedImage
 import java.io.ByteArrayInputStream
 import java.io.File
@@ -29,7 +29,7 @@ object SkinUtils {
             val image = ImageIO.read(skinFile) ?: return SkinType.CLASSIC
             detectFrom(image)
         } catch (e: IOException) {
-            SimpleSkinSwapper.LOGGER.warn("Failed to detect skin type for {}: {}", skinFile.name, e.message)
+            ModLog.LOGGER.warn("Failed to detect skin type for {}: {}", skinFile.name, e.message)
             SkinType.CLASSIC
         }
     }
@@ -41,7 +41,7 @@ object SkinUtils {
             val image = ImageIO.read(ByteArrayInputStream(skinPng)) ?: return SkinType.CLASSIC
             detectFrom(image)
         } catch (e: IOException) {
-            SimpleSkinSwapper.LOGGER.warn("Failed to detect skin type from bytes: {}", e.message)
+            ModLog.LOGGER.warn("Failed to detect skin type from bytes: {}", e.message)
             SkinType.CLASSIC
         }
     }

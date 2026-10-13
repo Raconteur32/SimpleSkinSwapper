@@ -16,9 +16,9 @@ object SkinShuffleImporter {
     fun importIfNeeded() {
         try {
             val count = SkinShuffleImport(SOURCE_DIR, TARGET_DIR, MARKER_FILE).importIfNeeded()
-            if (count > 0) SimpleSkinSwapper.LOGGER.info("SkinShuffleImporter: imported {} skin(s).", count)
+            if (count > 0) ModLog.LOGGER.info("SkinShuffleImporter: imported {} skin(s).", count)
         } catch (e: IOException) {
-            SimpleSkinSwapper.LOGGER.warn("SkinShuffleImporter: import failed: {}", e.message)
+            ModLog.LOGGER.warn("SkinShuffleImporter: import failed: {}", e.message)
         }
     }
 }

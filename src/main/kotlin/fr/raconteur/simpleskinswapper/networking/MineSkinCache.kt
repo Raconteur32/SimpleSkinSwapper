@@ -1,7 +1,7 @@
 package fr.raconteur.simpleskinswapper.networking
 
 import com.mojang.authlib.properties.Property
-import fr.raconteur.simpleskinswapper.SimpleSkinSwapper
+import fr.raconteur.simpleskinswapper.ModLog
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.builtins.MapSerializer
@@ -35,10 +35,10 @@ object MineSkinCache {
             }
         } catch (e: SerializationException) {
             // A corrupt cache file degrades to an empty cache.
-            SimpleSkinSwapper.LOGGER.warn("MineSkinCache: failed to load cache", e)
+            ModLog.LOGGER.warn("MineSkinCache: failed to load cache", e)
             mutableMapOf()
         } catch (e: IOException) {
-            SimpleSkinSwapper.LOGGER.warn("MineSkinCache: failed to load cache", e)
+            ModLog.LOGGER.warn("MineSkinCache: failed to load cache", e)
             mutableMapOf()
         }
         cache = loaded
@@ -51,7 +51,7 @@ object MineSkinCache {
             Files.createDirectories(CACHE_FILE.parent)
             Files.writeString(CACHE_FILE, json.encodeToString(serializer, data))
         } catch (e: IOException) {
-            SimpleSkinSwapper.LOGGER.warn("MineSkinCache: failed to save cache: {}", e.message)
+            ModLog.LOGGER.warn("MineSkinCache: failed to save cache: {}", e.message)
         }
     }
 
@@ -66,10 +66,10 @@ object MineSkinCache {
             for (b in hash) sb.append("%02x".format(b))
             sb.toString()
         } catch (e: IOException) {
-            SimpleSkinSwapper.LOGGER.warn("MineSkinCache: failed to hash file", e)
+            ModLog.LOGGER.warn("MineSkinCache: failed to hash file", e)
             null
         } catch (e: NoSuchAlgorithmException) {
-            SimpleSkinSwapper.LOGGER.warn("MineSkinCache: failed to hash file", e)
+            ModLog.LOGGER.warn("MineSkinCache: failed to hash file", e)
             null
         }
     }
@@ -79,10 +79,10 @@ object MineSkinCache {
         val entry = load()[fileHash] ?: return null
         // A corrupt entry yields null and is re-fetched later.
         val texture = entry.texture ?: run {
-            SimpleSkinSwapper.LOGGER.warn("MineSkinCache: corrupted entry for {}", fileHash)
+            ModLog.LOGGER.warn("MineSkinCache: corrupted entry for {}", fileHash)
             return null
         }
-        SimpleSkinSwapper.LOGGER.info("MineSkinCache: cache hit for {}", fileHash.substring(0, 8))
+        ModLog.LOGGER.info("MineSkinCache: cache hit for {}", fileHash.substring(0, 8))
         return Property("textures", texture, entry.signature)
     }
 
@@ -91,6 +91,6 @@ object MineSkinCache {
         val data = load()
         data[fileHash] = CacheEntryDto(property.value(), property.signature())
         save()
-        SimpleSkinSwapper.LOGGER.info("MineSkinCache: cached entry for {}", fileHash.substring(0, 8))
+        ModLog.LOGGER.info("MineSkinCache: cached entry for {}", fileHash.substring(0, 8))
     }
 }

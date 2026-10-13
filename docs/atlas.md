@@ -12,7 +12,7 @@ Stonecutter targets (`1.21.11`, `26.1.2`, `26.2`, `26.3`). ~7 400 lines + 5 Java
 ## 1. Package map
 
 Edges below are real `import` counts (root-package helpers `PlayerMessaging.kt`,
-`SimpleSkinSwapperClient.kt`, `SkinShuffleImporter.kt` folded into `(root)`). Arrow weight =
+`SimpleSkinSwapperClient.kt`, `SkinShuffleImporter.kt`, `ModLog.kt` folded into `(root)`). Arrow weight =
 number of distinct imports.
 
 ```mermaid

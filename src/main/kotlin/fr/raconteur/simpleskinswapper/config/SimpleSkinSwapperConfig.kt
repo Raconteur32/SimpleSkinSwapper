@@ -2,7 +2,7 @@ package fr.raconteur.simpleskinswapper.config
 
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
-import fr.raconteur.simpleskinswapper.SimpleSkinSwapper
+import fr.raconteur.simpleskinswapper.ModLog
 import net.minecraft.client.Minecraft
 import java.io.File
 import java.io.FileReader
@@ -137,7 +137,7 @@ class SimpleSkinSwapperConfig {
                     GSON.toJson(current, writer)
                 }
             } catch (e: IOException) {
-                SimpleSkinSwapper.LOGGER.error("Failed to save config: {}", e.message)
+                ModLog.LOGGER.error("Failed to save config: {}", e.message)
             }
         }
 
@@ -175,7 +175,7 @@ class SimpleSkinSwapperConfig {
                 } catch (e: Exception) {
                     // IOException (unreadable file) or JsonParseException (e.g. an invalid
                     // enum value in a hand-edited file): fall back to defaults.
-                    SimpleSkinSwapper.LOGGER.error("Failed to load config: {}", e.message)
+                    ModLog.LOGGER.error("Failed to load config: {}", e.message)
                 }
             }
             return SimpleSkinSwapperConfig()

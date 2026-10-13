@@ -1,6 +1,6 @@
 package fr.raconteur.simpleskinswapper.changeskin
 
-import fr.raconteur.simpleskinswapper.SimpleSkinSwapper
+import fr.raconteur.simpleskinswapper.ModLog
 import fr.raconteur.simpleskinswapper.SkinType
 import fr.raconteur.simpleskinswapper.networking.MineSkinUploader
 import fr.raconteur.simpleskinswapper.networking.SkinShuffleCompat
@@ -24,19 +24,19 @@ object SkinChange {
     ) {
         val client = Minecraft.getInstance()
 
-        SimpleSkinSwapper.LOGGER.info("changeSkin called for: {}", skinFile.name)
+        ModLog.LOGGER.info("changeSkin called for: {}", skinFile.name)
 
         val accessToken = getAccessToken(client)
         if (accessToken == null || accessToken == "0") {
-            SimpleSkinSwapper.LOGGER.warn("No valid access token; cannot upload skin.")
+            ModLog.LOGGER.warn("No valid access token; cannot upload skin.")
             client.execute { onError.accept("No valid access token") }
             return
         }
 
-        SimpleSkinSwapper.LOGGER.info("Access token OK, starting upload thread.")
+        ModLog.LOGGER.info("Access token OK, starting upload thread.")
 
         val thread = Thread({
-            SimpleSkinSwapper.LOGGER.info("Uploading to Mojang...")
+            ModLog.LOGGER.info("Uploading to Mojang...")
             try {
                 HttpClients.createDefault().use { httpClient ->
                     val post = HttpPost("https://api.minecraftservices.com/minecraft/profile/skins")
@@ -49,18 +49,18 @@ object SkinChange {
 
                     val response = httpClient.execute(post)
                     val statusCode = response.statusLine.statusCode
-                    SimpleSkinSwapper.LOGGER.info("Mojang upload HTTP {}", statusCode)
+                    ModLog.LOGGER.info("Mojang upload HTTP {}", statusCode)
 
                     if (statusCode != 200) {
-                        SimpleSkinSwapper.LOGGER.warn("Mojang upload failed (HTTP {}).", statusCode)
+                        ModLog.LOGGER.warn("Mojang upload failed (HTTP {}).", statusCode)
                     }
                 }
             } catch (e: IOException) {
-                SimpleSkinSwapper.LOGGER.warn("Mojang upload error: {}", e.message)
+                ModLog.LOGGER.warn("Mojang upload error: {}", e.message)
             }
 
             // Uploaded regardless of notification path, to get a canonical value+signature for selection tracking.
-            SimpleSkinSwapper.LOGGER.info("Uploading to MineSkin proxy for texture Property...")
+            ModLog.LOGGER.info("Uploading to MineSkin proxy for texture Property...")
             val textureProperty = MineSkinUploader.upload(skinFile, skinType.mojangVariant)
 
             if (textureProperty != null) {
@@ -71,22 +71,22 @@ object SkinChange {
                     }
                 }
             } else {
-                SimpleSkinSwapper.LOGGER.warn("MineSkin upload failed; selection will not be persisted.")
+                ModLog.LOGGER.warn("MineSkin upload failed; selection will not be persisted.")
             }
 
-            SimpleSkinSwapper.LOGGER.info("SkinShuffle plugin detected: {}", SkinShuffleCompat.isInstalledOnServer())
+            ModLog.LOGGER.info("SkinShuffle plugin detected: {}", SkinShuffleCompat.isInstalledOnServer())
             if (SkinShuffleCompat.isInstalledOnServer() && textureProperty != null) {
-                SimpleSkinSwapper.LOGGER.info("Sending SkinRefreshPayload.")
+                ModLog.LOGGER.info("Sending SkinRefreshPayload.")
                 client.execute {
                     SkinShuffleCompat.sendSkinRefresh(textureProperty)
                     SkinSwapperState.endSwap()
                 }
             } else {
-                SimpleSkinSwapper.LOGGER.info("Using server command for skin notification.")
+                ModLog.LOGGER.info("Using server command for skin notification.")
                 SkinChangeManager.sendServerCommandIfNeeded()
             }
 
-            SimpleSkinSwapper.LOGGER.info("Done, calling onSuccess.")
+            ModLog.LOGGER.info("Done, calling onSuccess.")
             client.execute(onSuccess)
         }, "SimpleSkinSwapper-SkinUpload")
         thread.isDaemon = true

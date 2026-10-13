@@ -43,7 +43,7 @@ object SkinTextureLoader {
                 return id
             }
         } catch (e: IOException) {
-            SimpleSkinSwapper.LOGGER.error("Failed to load skin texture from {}: {}", skinFile.name, e.message)
+            ModLog.LOGGER.error("Failed to load skin texture from {}: {}", skinFile.name, e.message)
             return null
         }
     }

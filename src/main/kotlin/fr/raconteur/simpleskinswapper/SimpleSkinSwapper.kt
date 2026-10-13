@@ -10,8 +10,6 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoRemovePacket
 import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket
-import org.slf4j.Logger
-import org.slf4j.LoggerFactory
 
 class SimpleSkinSwapper : ModInitializer {
 
@@ -30,7 +28,7 @@ class SimpleSkinSwapper : ModInitializer {
         // Handle skin refresh packets sent by the client
         ServerPlayNetworking.registerGlobalReceiver(SkinRefreshPayload.PACKET_ID) { payload, context ->
             val player = context.player()
-            LOGGER.info("Received SkinRefreshPayload from {}", player.name.string)
+            ModLog.LOGGER.info("Received SkinRefreshPayload from {}", player.name.string)
             context.server().execute {
                 // Replace the GameProfile with a new one carrying the updated texture property.
                 // GameProfile is a record in authlib 7+ so its PropertyMap may be immutable;
@@ -44,13 +42,10 @@ class SimpleSkinSwapper : ModInitializer {
             }
         }
 
-        LOGGER.info("SimpleSkinSwapper initializing...")
+        ModLog.LOGGER.info("SimpleSkinSwapper initializing...")
     }
 
     companion object {
         const val MOD_ID = "simpleskinswapper"
-
-        @JvmField
-        val LOGGER: Logger = LoggerFactory.getLogger(MOD_ID)
     }
 }

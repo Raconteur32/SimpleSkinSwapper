@@ -1,6 +1,6 @@
 package fr.raconteur.simpleskinswapper.library
 
-import fr.raconteur.simpleskinswapper.SimpleSkinSwapper
+import fr.raconteur.simpleskinswapper.ModLog
 import fr.raconteur.simpleskinswapper.data.SkinLibraryEnv
 import java.io.IOException
 import java.nio.file.Files
@@ -41,14 +41,14 @@ class DropSweep(
             val preserved = try {
                 preserve(drop)
             } catch (e: IOException) {
-                SimpleSkinSwapper.LOGGER.warn("DropSweep: could not preserve {}: {}", name, e.message)
+                ModLog.LOGGER.warn("DropSweep: could not preserve {}: {}", name, e.message)
                 continue
             }
             touched.add(name)
             val bytes = try {
                 Files.readAllBytes(preserved)
             } catch (e: IOException) {
-                SimpleSkinSwapper.LOGGER.warn("DropSweep: could not read preserved {}: {}", name, e.message)
+                ModLog.LOGGER.warn("DropSweep: could not read preserved {}: {}", name, e.message)
                 continue
             }
             val value = TextureHashing.canonicalSkinPixels(bytes) ?: continue

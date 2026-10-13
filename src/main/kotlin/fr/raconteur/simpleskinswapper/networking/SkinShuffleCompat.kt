@@ -1,7 +1,7 @@
 package fr.raconteur.simpleskinswapper.networking
 
 import com.mojang.authlib.properties.Property
-import fr.raconteur.simpleskinswapper.SimpleSkinSwapper
+import fr.raconteur.simpleskinswapper.ModLog
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
 
@@ -42,7 +42,7 @@ object SkinShuffleCompat {
         ClientPlayConnectionEvents.DISCONNECT.register { _, _ -> pluginPresent = false }
         ClientPlayNetworking.registerGlobalReceiver(HandshakePayload.PACKET_ID) { _, _ ->
             pluginPresent = true
-            SimpleSkinSwapper.LOGGER.info("SkinShuffle Bridge plugin detected on this server.")
+            ModLog.LOGGER.info("SkinShuffle Bridge plugin detected on this server.")
         }
     }
 }

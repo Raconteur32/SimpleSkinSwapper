@@ -1,6 +1,6 @@
 package fr.raconteur.simpleskinswapper.gui.library
 
-import fr.raconteur.simpleskinswapper.SimpleSkinSwapper
+import fr.raconteur.simpleskinswapper.ModLog
 import net.fabricmc.loader.api.FabricLoader
 import java.io.IOException
 import java.nio.file.FileSystems
@@ -31,7 +31,7 @@ class LibraryFileWatcher(private val onSkinsChanged: () -> Unit) {
             )
             watchService = service
         } catch (e: IOException) {
-            SimpleSkinSwapper.LOGGER.warn("Could not watch skins folder: {}", e.message)
+            ModLog.LOGGER.warn("Could not watch skins folder: {}", e.message)
             watchService = null
         }
     }
