@@ -50,11 +50,7 @@ public abstract class MixinGameMenuScreen extends Screen {
                 PREVIEW_WIDTH, PREVIEW_HEIGHT, PREVIEW_GAP,
                 Component.translatable("simpleskinswapper.screen.carousel.title"),
                 btn -> {
-                    //? if >=26.2 {
                     this.minecraft.gui.setScreen(new SkinLibraryScreen(self));
-                    //?} else {
-                    /*this.minecraft.setScreen(new SkinLibraryScreen(self));
-                    *///?}
                 }
         ));
     }

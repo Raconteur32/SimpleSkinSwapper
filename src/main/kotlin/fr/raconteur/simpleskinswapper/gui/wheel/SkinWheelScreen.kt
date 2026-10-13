@@ -133,11 +133,7 @@ class SkinWheelScreen(private val parent: Screen?) : Screen(Component.empty()) {
     // Rendering
     // -------------------------------------------------------------------------
 
-    //? if >=26.1 {
     override fun extractRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-    //?} else {
-    /*override fun render(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-     *///?}
         val cx = this.width / 2.0f
         val cy = this.height / 2.0f
 
@@ -186,11 +182,7 @@ class SkinWheelScreen(private val parent: Screen?) : Screen(Component.empty()) {
 
         drawDragSlice(context, cx, cy, mouseX, mouseY, base, atRest)
 
-        //? if >=26.1 {
         super.extractRenderState(context, mouseX, mouseY, delta)
-        //?} else {
-        /*super.render(context, mouseX, mouseY, delta)
-         *///?}
     }
 
     private fun drawEmptyState(
@@ -203,11 +195,7 @@ class SkinWheelScreen(private val parent: Screen?) : Screen(Component.empty()) {
             Component.translatable(key),
             cx.toInt(), cy.toInt(), COLOR_TEXT
         )
-        //? if >=26.1 {
         super.extractRenderState(context, mouseX, mouseY, delta)
-        //?} else {
-        /*super.render(context, mouseX, mouseY, delta)
-         *///?}
     }
 
     /**
@@ -798,11 +786,7 @@ class SkinWheelScreen(private val parent: Screen?) : Screen(Component.empty()) {
 
     override fun onClose() {
         if (wheelCount > 0) lastWheelPosition = Math.floorMod(Math.round(wheelPos), wheelCount)
-        //? if >=26.2 {
         minecraft.gui.setScreen(parent)
-        //?} else {
-        /*minecraft.setScreen(parent)
-         *///?}
     }
 
     // -------------------------------------------------------------------------

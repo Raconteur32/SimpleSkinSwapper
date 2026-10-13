@@ -86,19 +86,11 @@ class ServerCommandControllerElement(
         commandBox.height = boxHeight
     }
 
-    //? if >=26.1 {
     override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
         repairListEntryFocus()
         addressBox.extractRenderState(graphics, mouseX, mouseY, delta)
         commandBox.extractRenderState(graphics, mouseX, mouseY, delta)
     }
-    //?} else {
-    /*override fun render(graphics: GuiGraphics, mouseX: Int, mouseY: Int, delta: Float) {
-        repairListEntryFocus()
-        addressBox.render(graphics, mouseX, mouseY, delta)
-        commandBox.render(graphics, mouseX, mouseY, delta)
-    }
-    *///?}
 
     // --- Focus repair (vanilla quirk workaround) ---
     //
@@ -130,11 +122,7 @@ class ServerCommandControllerElement(
 
     /** Finds the [ListEntryWidget] YACL wrapped this element in, by walking the screen tree. */
     private fun findListEntryWidget(): ListEntryWidget? {
-        //? if >=26.2 {
         val screen = client.gui.screen() ?: return null
-        //?} else {
-        /*val screen = client.screen ?: return null
-        *///?}
         for (child in screen.children()) {
             if (child !is OptionListWidget) continue
             for (entry in child.children()) {

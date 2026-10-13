@@ -51,19 +51,24 @@ whenever a question needs answering, then commit the refreshed snapshot. The dia
 
 ## Version-specific code
 
-Two mechanisms, used deliberately:
+Two mechanisms, used deliberately — replacements are the default, guards the exception:
 
-1. **`//? if` comment conditionals** (Stitcher) for structural deltas — different method signatures, arity changes, per-class override names:
+1. **Replacements** in `stonecutter.gradle.kts` for pure symbol renames between version APIs — same signature, same arity, only names/spelling move. Rules follow `replace(<old form>, <new form>)` inside a `>=threshold` block: no-op on versions at/above the threshold (the VCS source only carries the new form) and new→old below it. Two forms:
+   - **string** rules when each token is unambiguous (`.drawCenteredString(` ↔ `.centeredText(`, Fabric API FQNs, `KEYSYM` ↔ `KEYBOARD`…)
+   - **regex** rules with a never-match `"(?!)x"` direct pattern whenever the old token is a substring of the new one (a string rule would rewrite the new token back on new targets) or a capture group is needed: `\.gui\.setScreen\(` → `.setScreen(`, `\.text\(` → `.drawString(`, `sendSystemMessage(args)` → `displayClientMessage(args, false)`, `GuiGraphicsExtractor` (word-boundary)…
+
+2. **`//? if` comment conditionals** (Stitcher), reserved for structural deltas — different call shapes or whole divergent blocks. Currently exactly two clusters: the 26.3 SDL file-dialog pair (async callback vs sync return) and the `<26.3` `attackTime` line:
    ```kotlin
-   //? if >=26.2 {
-   minecraft?.gui?.setScreen(parent)
+   //? if >=26.3 {
+   openSkinFileDialog(onPicked)
    //?} else {
-   /*minecraft?.setScreen(parent)
+   /*val selected = openSkinFileDialog() ?: return
+   onPicked(selected)
    *///?}
    ```
    The source is always valid Kotlin for the *active* version; other versions' code stays wrapped in `/* */` until Stonecutter processes it.
 
-2. **Replacements** in `stonecutter.gradle.kts` for pure symbol renames (e.g. `GuiGraphicsExtractor` ↔ `GuiGraphics` on 1.21.11). The `GuiGraphicsExtractor` rule uses a word-boundary regex with a no-op direct direction on purpose: a plain string rule would rewrite the `GuiGraphics` substring inside VCS-side `GuiGraphicsExtractor` tokens on 26.x targets.
+   Replacements also rewrite the text inside those commented branches (e.g. `.gui.screen()` becomes `.screen` inside an old-version comment) — harmless, comments don't compile.
 
 CI builds every version on push (`.github/workflows/build.yml`) — the IDE only type-checks the active version, so cross-version breakage is caught there or by a local `./gradlew build`.
 
@@ -71,4 +76,4 @@ CI builds every version on push (`.github/workflows/build.yml`) — the IDE only
 
 1. Add the version to `stonecutter { create(...) }` in `settings.gradle.kts`
 2. Add its section to `stonecutter.properties.toml` (dependency coordinates, `mod.version`, `mod.mc_dep`, `mod.loader_dep`)
-3. `./gradlew :<new>:build`, then wrap any new API deltas in `//?` conditionals (or add a replacement for pure renames)
+3. `./gradlew :<new>:build`, then express any new API deltas as a replacement first (pure renames); fall back to `//?` conditionals only when call shapes actually diverge

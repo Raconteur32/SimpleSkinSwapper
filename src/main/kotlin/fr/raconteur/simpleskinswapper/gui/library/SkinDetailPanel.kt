@@ -231,11 +231,7 @@ class SkinDetailPanel(
     private fun drawContextLine(graphics: GuiGraphicsExtractor, t: IntArray) {
         val noteY = switchRowY() + SWITCH_BODY_H + 2
         val note = switchNote ?: return
-        //? if >=26.1 {
         graphics.text(client.font, note, t[0] + PANEL_PAD, noteY, 0xFFB0B8C0.toInt())
-        //?} else {
-        /*graphics.drawString(client.font, note, t[0] + PANEL_PAD, noteY, 0xFFB0B8C0.toInt())
-        *///?}
     }
 
     // ------------------------------------------------------------------

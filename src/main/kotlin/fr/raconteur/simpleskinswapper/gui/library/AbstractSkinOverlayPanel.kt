@@ -210,11 +210,7 @@ abstract class AbstractSkinOverlayPanel(
 
         for (child in panelChildren) {
             if (child !is AbstractWidget) continue
-            //? if >=26.1 {
             child.extractRenderState(graphics, mouseX, mouseY, delta)
-            //?} else {
-            /*child.render(graphics, mouseX, mouseY, delta)
-            *///?}
         }
     }
 
@@ -372,15 +368,9 @@ abstract class AbstractSkinOverlayPanel(
 
     final override fun updateWidgetNarration(output: NarrationElementOutput) = defaultButtonNarrationText(output)
 
-    //? if >=26.1 {
     final override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
         renderShell(graphics, mouseX, mouseY, delta)
     }
-    //?} else {
-    /*final override fun renderWidget(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-        renderShell(graphics, mouseX, mouseY, delta)
-    }
-    *///?}
 
     // ------------------------------------------------------------------
     // Panel-specific hooks

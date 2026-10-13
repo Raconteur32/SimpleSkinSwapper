@@ -46,13 +46,7 @@ class EdgeSafeButtonWidget(
         g.disableScissor()
     }
 
-    //? if >=26.1 {
     private fun drawText(g: net.minecraft.client.gui.GuiGraphicsExtractor, font: net.minecraft.client.gui.Font, tx: Int, ty: Int, color: Int) {
         g.text(font, message, tx, ty, color)
     }
-    //?} else {
-    /*private fun drawText(g: net.minecraft.client.gui.GuiGraphics, font: net.minecraft.client.gui.Font, tx: Int, ty: Int, color: Int) {
-        g.drawString(font, message, tx, ty, color)
-    }
-    *///?}
 }

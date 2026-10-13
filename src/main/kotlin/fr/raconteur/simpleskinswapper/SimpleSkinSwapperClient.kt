@@ -18,11 +18,7 @@ class SimpleSkinSwapperClient : ClientModInitializer {
         SkinShuffleImporter.importIfNeeded()
         StartupSkinSync.run()
         val category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("simpleskinswapper", "title"))
-        //? if >=26.3 {
         val unboundKeyType = InputConstants.Type.KEYBOARD
-        //?} else {
-        /*val unboundKeyType = InputConstants.Type.KEYSYM
-        *///?}
         openCarouselKey = KeyMappingHelper.registerKeyMapping(
             KeyMapping(
                 "key.simpleskinswapper.open_carousel",
@@ -44,44 +40,20 @@ class SimpleSkinSwapperClient : ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register { client ->
             TOTAL_TICK_DELTA++
             // TEMP-DEBUG: auto-open the YACL config screen for automated GUI testing
-            //? if >=26.2 {
             if (debugAutoOpenConfig && client.gui.screen() is net.minecraft.client.gui.screens.TitleScreen) {
-            //?} else {
-            /*if (debugAutoOpenConfig && client.screen is net.minecraft.client.gui.screens.TitleScreen) {
-            *///?}
                 debugAutoOpenConfig = false
-                //? if >=26.2 {
                 client.gui.setScreen(fr.raconteur.simpleskinswapper.gui.config.YaclConfigScreen.create(null))
-                //?} else {
-                /*client.setScreen(fr.raconteur.simpleskinswapper.gui.config.YaclConfigScreen.create(null))
-                *///?}
             }
             if (openCarouselKey?.consumeClick() == true) {
-                //? if >=26.2 {
                 client.gui.setScreen(SkinLibraryScreen(client.gui.screen()))
-                //?} else {
-                /*client.setScreen(SkinLibraryScreen(client.screen))
-                *///?}
             }
             // TEMP-DEBUG: auto-open the library screen for automated GUI testing
-            //? if >=26.2 {
             if (debugAutoOpenLibrary && client.gui.screen() is net.minecraft.client.gui.screens.TitleScreen) {
-            //?} else {
-            /*if (debugAutoOpenLibrary && client.screen is net.minecraft.client.gui.screens.TitleScreen) {
-            *///?}
                 debugAutoOpenLibrary = false
-                //? if >=26.2 {
                 client.gui.setScreen(SkinLibraryScreen(client.gui.screen()))
-                //?} else {
-                /*client.setScreen(SkinLibraryScreen(client.screen))
-                *///?}
             }
             if (openWheelKey?.consumeClick() == true) {
-                //? if >=26.2 {
                 client.gui.setScreen(SkinWheelScreen(client.gui.screen()))
-                //?} else {
-                /*client.setScreen(SkinWheelScreen(client.screen))
-                *///?}
             }
         }
     }

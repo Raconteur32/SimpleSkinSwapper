@@ -272,11 +272,7 @@ class SkinAddPanel(
         val available = leftWidth(t) - PANEL_PAD
         for ((i, line) in wrapWords(error.string, available).withIndex()) {
             val y = startY + i * client.font.lineHeight
-            //? if >=26.1 {
             graphics.text(client.font, Component.nullToEmpty(line), x, y, COLOR_ERROR)
-            //?} else {
-            /*graphics.drawString(client.font, line, x, y, COLOR_ERROR)
-            *///?}
         }
     }
 

@@ -19,12 +19,7 @@ import net.minecraft.network.chat.CommonComponents
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
 import net.minecraft.util.Mth
-//? if <26.3 {
-/*import net.minecraft.util.Util
-*///?}
-//? if >=26.3 {
 import com.mojang.blaze3d.Blaze3D
-//?}
 import org.lwjgl.system.MemoryStack
 //? if >=26.3 {
 import net.minecraft.client.Minecraft
@@ -314,22 +309,14 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
             Button.builder(
                 Component.translatable("simpleskinswapper.screen.carousel.open_folder")
             ) {
-                //? if >=26.3 {
                 Blaze3D.openPath(FabricLoader.getInstance().gameDir.resolve("skins").toFile().toPath())
-                //?} else {
-                /*Util.getPlatform().openFile(FabricLoader.getInstance().gameDir.resolve("skins").toFile())
-                *///?}
             }.bounds(btnLeft, footerY, bw, 20).build()
         )
         addRenderableWidget(
             Button.builder(
                 Component.translatable("simpleskinswapper.screen.carousel.config")
             ) {
-                //? if >=26.2 {
                 this.minecraft.gui.setScreen(YaclConfigScreen.create(this))
-                //?} else {
-                /*this.minecraft.setScreen(YaclConfigScreen.create(this))
-                *///?}
             }.bounds(btnCenter, footerY, bw, 20).build()
         )
         addRenderableWidget(
@@ -512,11 +499,7 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
     // Rendering
     // ------------------------------------------------------------------
 
-    //? if >=26.1 {
     override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-    //?} else {
-    /*override fun render(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-    *///?}
         graphics.fill(0, 0, this.width, this.height, 0x66000000)
 
         // Fully-closed overlays are unregistered outside of their own render pass.
@@ -547,11 +530,7 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
         // before the widgets so the panel covers it instead of the tab drawing over it.
         drawStripFrontPass(graphics, mouseX, mouseY, beforeWidgets = true)
 
-        //? if >=26.1 {
         super.extractRenderState(graphics, mouseX, mouseY, delta)
-        //?} else {
-        /*super.render(graphics, mouseX, mouseY, delta)
-        *///?}
 
         drawStripFrontPass(graphics, mouseX, mouseY, beforeWidgets = false)
 
@@ -560,11 +539,7 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
             // "Reorder-dragged" card floats above everything else.
             val dragged = grid.reorderDraggingCard
             if (dragged != null) {
-                //? if >=26.1 {
                 dragged.extractRenderState(graphics, mouseX, mouseY, delta)
-                //?} else {
-                /*dragged.render(graphics, mouseX, mouseY, delta)
-                *///?}
             }
 
             // Title, top-left, on the same text line as the header buttons (vanilla centers
@@ -1012,11 +987,7 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
 
     override fun onClose() {
         watcher.stop()
-        //? if >=26.2 {
         this.minecraft.gui.setScreen(parent)
-        //?} else {
-        /*this.minecraft.setScreen(parent)
-        *///?}
     }
 
     override fun tick() {

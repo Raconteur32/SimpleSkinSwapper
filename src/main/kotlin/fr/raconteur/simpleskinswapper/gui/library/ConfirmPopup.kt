@@ -126,11 +126,7 @@ internal class ConfirmPopup(
         for (widget in buttonWidgets) {
             widget.setX(btnX)
             widget.setY(buttonY)
-            //? if >=26.1 {
             widget.extractRenderState(graphics, mouseX, mouseY, delta)
-            //?} else {
-            /*widget.render(graphics, mouseX, mouseY, delta)
-            *///?}
             btnX += BUTTON_W + gap
         }
     }
