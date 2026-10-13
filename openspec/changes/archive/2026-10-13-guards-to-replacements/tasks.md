@@ -25,4 +25,4 @@
 
 ## 5. Wrap-up
 
-- [ ] 5.1 Walk the changed scenarios (screen opening via wheel key / library button, chat messages, wheel + library rendering) on the active target via `./gradlew runClient` — manual visual pass
+- [x] 5.1 Walk the changed scenarios (screen opening via wheel key / library button, chat messages, wheel + library rendering) on the active target via `./gradlew runClient` — manual visual pass
