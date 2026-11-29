@@ -220,7 +220,14 @@ class SkinLibraryCard(
         SkinLibraryScreen.drawCardFrame(graphics, x, y, width, height, hovered)
     }
 
+//? if <26.4 {
     override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+//?} else {
+/*    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
+        val mouseX = graphics.mouseX()
+        val mouseY = graphics.mouseY()
+        val delta = graphics.partialTicks()
+*///?}
         // Every card clips to the same fixed viewport rect (the page's inner area): cards
         // sliding out are smoothly half-clipped, never popping. The reorder-dragged card
         // floats unclipped (it is drawn manually by the screen). Cards entirely outside
@@ -248,7 +255,11 @@ class SkinLibraryCard(
         drawBackground(graphics, hovered = !parent.reorderDraggingCard.let { it != null && it !== this } && isMouseOverCard(mouseX, mouseY))
 
         for (child in cardButtons) {
+//? if <26.4 {
             child.extractRenderState(graphics, mouseX, mouseY, delta)
+//?} else {
+/*            child.extractRenderState(graphics)
+*///?}
         }
     }
 

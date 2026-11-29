@@ -86,10 +86,23 @@ class ServerCommandControllerElement(
         commandBox.height = boxHeight
     }
 
+//? if <26.4 {
     override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+//?} else {
+/*    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+
+*///?}
         repairListEntryFocus()
+//? if <26.4 {
         addressBox.extractRenderState(graphics, mouseX, mouseY, delta)
+//?} else {
+/*        addressBox.extractRenderState(graphics)
+*///?}
+//? if <26.4 {
         commandBox.extractRenderState(graphics, mouseX, mouseY, delta)
+//?} else {
+/*        commandBox.extractRenderState(graphics)
+*///?}
     }
 
     // --- Focus repair (vanilla quirk workaround) ---

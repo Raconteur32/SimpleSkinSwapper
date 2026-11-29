@@ -1,6 +1,5 @@
 package fr.raconteur.simpleskinswapper.gui.library
 
-import net.minecraft.util.Mth
 
 /**
  * Tab strip state machine: scroll, drag-to-reorder with insertion gap and edge auto-scroll.
@@ -80,7 +79,7 @@ class   TabStripController(
     }
 
     fun scrollBy(amount: Float) {
-        tabScroll = Mth.clamp(tabScroll - amount, 0.0F, maxTabScroll().toFloat())
+        tabScroll = (tabScroll - amount).coerceIn(0.0F, maxTabScroll().toFloat())
     }
 
     /** Y of tab [index]: 0 = All, 1 = Uncategorized, i>1 = category i-2. All tabs scroll alike; the insertion gap shifts later tabs. */
@@ -163,7 +162,7 @@ class   TabStripController(
             speed = -MAX_TABS_PER_SEC * (1.0F - (mouseY - top - tabH()) / AUTO_SCROLL_BAND.toFloat())
         }
         if (speed != 0.0F) {
-            tabScroll = Mth.clamp(tabScroll + speed * slotH() * dt, 0.0F, maxTabScroll().toFloat())
+            tabScroll = (tabScroll + speed * slotH() * dt).coerceIn(0.0F, maxTabScroll().toFloat())
         }
     }
 

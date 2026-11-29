@@ -19,7 +19,13 @@ class SkinPreviewButton(
     onPress: OnPress
 ) : Button(x, y, width, height, message, onPress, Button.DEFAULT_NARRATION) {
 
+//? if <26.4 {
     override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+//?} else {
+/*    override fun extractContents(graphics: GuiGraphicsExtractor) {
+        val mouseX = graphics.mouseX()
+        val mouseY = graphics.mouseY()
+*///?}
         this.extractDefaultSprite(graphics)
         this.extractDefaultLabel(graphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE))
         this.renderPreview(graphics, mouseX, mouseY)

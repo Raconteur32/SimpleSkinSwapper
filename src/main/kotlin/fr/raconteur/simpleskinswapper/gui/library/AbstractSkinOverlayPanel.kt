@@ -181,7 +181,7 @@ abstract class AbstractSkinOverlayPanel(
         val dt = if (lastAnimNanos == 0L) 0f else ((now - lastAnimNanos) / 1_000_000_000f).coerceAtMost(0.1f)
         lastAnimNanos = now
         if (dt == 0f) return
-        progress = Mth.clamp(progress + (if (closing) -dt else dt) * OPEN_SPEED, 0f, 1f)
+        progress = (progress + (if (closing) -dt else dt) * OPEN_SPEED).coerceIn(0f, 1f)
         // The screen unregisters the panel once it sees isRemovePending — this flag must
         // stay reachable until then.
         if (closing && progress <= 0f) removePending = true
@@ -210,7 +210,11 @@ abstract class AbstractSkinOverlayPanel(
 
         for (child in panelChildren) {
             if (child !is AbstractWidget) continue
+//? if <26.4 {
             child.extractRenderState(graphics, mouseX, mouseY, delta)
+//?} else {
+/*            child.extractRenderState(graphics)
+*///?}
         }
     }
 
@@ -287,7 +291,7 @@ abstract class AbstractSkinOverlayPanel(
     final override fun mouseDragged(event: MouseButtonEvent, deltaX: Double, deltaY: Double): Boolean {
         if (rotatingPreview && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             previewYaw = Mth.wrapDegrees((previewYaw - deltaX.toFloat() * DRAG_SENSITIVITY).toDouble()).toFloat()
-            previewPitch = Mth.clamp(previewPitch - deltaY.toFloat() * DRAG_SENSITIVITY, -40f, 40f)
+            previewPitch = (previewPitch - deltaY.toFloat() * DRAG_SENSITIVITY).coerceIn(-40f, 40f)
             return true
         }
         val focused = focusedChild
@@ -368,7 +372,14 @@ abstract class AbstractSkinOverlayPanel(
 
     final override fun updateWidgetNarration(output: NarrationElementOutput) = defaultButtonNarrationText(output)
 
+//? if <26.4 {
     final override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+//?} else {
+/*    final override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
+        val mouseX = graphics.mouseX()
+        val mouseY = graphics.mouseY()
+        val delta = graphics.partialTicks()
+*///?}
         renderShell(graphics, mouseX, mouseY, delta)
     }
 

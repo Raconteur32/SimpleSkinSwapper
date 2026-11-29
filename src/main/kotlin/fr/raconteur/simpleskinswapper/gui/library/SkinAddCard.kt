@@ -46,7 +46,13 @@ class SkinAddCard(
         return false
     }
 
+//? if <26.4 {
     override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+//?} else {
+/*    override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
+        val mouseX = graphics.mouseX()
+        val mouseY = graphics.mouseY()
+*///?}
         val onScreen = y + height > clipTop && y < clipBottom && x + width > clipLeft && x < clipRight
         if (!onScreen) return
         if (clipRight <= clipLeft || clipBottom <= clipTop) return

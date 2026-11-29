@@ -506,7 +506,14 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
     // Rendering
     // ------------------------------------------------------------------
 
+//? if <26.4 {
     override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+//?} else {
+/*    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+        val mouseX = graphics.mouseX()
+        val mouseY = graphics.mouseY()
+        val delta = graphics.partialTicks()
+*///?}
         graphics.fill(0, 0, this.width, this.height, 0x66000000)
 
         // Fully-closed overlays are unregistered outside of their own render pass.
@@ -541,7 +548,11 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
         // before the widgets so the panel covers it instead of the tab drawing over it.
         drawStripFrontPass(graphics, mouseX, mouseY, beforeWidgets = true)
 
+//? if <26.4 {
         super.extractRenderState(graphics, mouseX, mouseY, delta)
+//?} else {
+/*        super.extractRenderState(graphics)
+*///?}
 
         drawStripFrontPass(graphics, mouseX, mouseY, beforeWidgets = false)
 
@@ -550,7 +561,11 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
             // "Reorder-dragged" card floats above everything else.
             val dragged = grid.reorderDraggingCard
             if (dragged != null) {
+//? if <26.4 {
                 dragged.extractRenderState(graphics, mouseX, mouseY, delta)
+//?} else {
+/*                dragged.extractRenderState(graphics)
+*///?}
             }
 
             // Title, top-left, on the same text line as the header buttons (vanilla centers

@@ -55,7 +55,7 @@ if (sc.current.isActive) {
 	// selection, API rewrites) under versions/<v>/build/generated/stonecutter — code the
 	// single-tree `detekt` task above cannot see. Same CLI, same ledger, one run per
 	// version; keep the list in sync with versions(...) in settings.gradle.kts.
-	val detektVersionTrees = listOf("1.21.11", "26.1.2", "26.2", "26.3")
+	val detektVersionTrees = listOf("1.21.11", "26.1.2", "26.2", "26.3", "26.4")
 	val detektTreeTasks = detektVersionTrees.map { version ->
 		tasks.register<JavaExec>("detektTree$version") {
 			group = "verification"
@@ -190,9 +190,7 @@ dependencies {
 	implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
 
 	// ModMenu integration — compile-only for the published jar, but present in dev runtime
-	// so the ModMenu config entrypoint can be tested with runClient.
-	// modLocalRuntime is skipped on 26.3: ModMenu 20.0.1 declares <26.3-alpha.3, so the dev
-	// client refuses to start until a compatible build is published.
+	// so the ModMenu config entrypoint can be tested with runClient
 	modCompileOnly("com.terraformersmc:modmenu:$modmenuVersion")
 	modLocalRuntime("com.terraformersmc:modmenu:$modmenuVersion")
 

@@ -122,8 +122,9 @@ object StartupSkinSync {
             }
             val prop = json.decodeFromString(MojangProfileDto.serializer(), resp.body())
                 .properties
-                ?.firstOrNull { it.name == "textures" && it.value != null } ?: return null
-            return Property("textures", prop.value, prop.signature)
+                ?.firstOrNull { it.name == "textures" } ?: return null
+            val value = prop.value ?: return null
+            return Property("textures", value, prop.signature)
         } catch (e: IOException) {
             ModLog.LOGGER.warn("StartupSkinSync: fetchMojangProperty failed", e)
             return null

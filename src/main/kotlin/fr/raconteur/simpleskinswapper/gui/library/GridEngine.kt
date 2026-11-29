@@ -4,9 +4,6 @@ import fr.raconteur.simpleskinswapper.config.SimpleSkinSwapperConfig
 import fr.raconteur.simpleskinswapper.gui.library.SkinLibraryScreen.Companion.PAD
 import fr.raconteur.simpleskinswapper.gui.library.SkinLibraryScreen.Companion.PAGE_BORDER
 import java.util.IdentityHashMap
-import net.minecraft.client.gui.components.AbstractWidget
-import net.minecraft.client.input.MouseButtonEvent
-import net.minecraft.util.Mth
 import kotlin.math.ceil
 import kotlin.math.exp
 import kotlin.math.roundToInt
@@ -129,12 +126,12 @@ internal class GridEngine(
     }
 
     internal fun clampScroll() {
-        scrollY = Mth.clamp(scrollY, 0, maxScroll)
+        scrollY = scrollY.coerceIn(0, maxScroll)
     }
 
     /** One wheel notch = one cell step, clamped to the scroll bounds. */
     internal fun scrollBy(vertAmount: Double) {
-        scrollY = Mth.clamp(scrollY - (vertAmount * (cellH + GRID_GAP)).toInt(), 0, maxScroll)
+        scrollY = (scrollY - (vertAmount * (cellH + GRID_GAP)).toInt()).coerceIn(0, maxScroll)
     }
 
     internal fun updateCardPositions(mouseX: Int, mouseY: Int) {

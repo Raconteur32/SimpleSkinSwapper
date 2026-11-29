@@ -4,6 +4,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.Button
 import net.minecraft.network.chat.Component
 import net.minecraft.util.Mth
+import kotlin.math.cos
 
 /**
  * A vanilla [Button] whose label renders through the clamped ScissorStack instead of
@@ -19,7 +20,12 @@ class EdgeSafeButtonWidget(
     message: Component, onPress: Button.OnPress
 ) : Button(x, y, width, height, message, onPress, Button.DEFAULT_NARRATION) {
 
+//? if <26.4 {
     override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+//?} else {
+/*    override fun extractContents(graphics: GuiGraphicsExtractor) {
+
+*///?}
         extractDefaultSprite(graphics)
         drawLabel(graphics)
     }
@@ -38,8 +44,8 @@ class EdgeSafeButtonWidget(
         } else {
             // Vanilla marquee: ping-pong the overflowing label inside the clip.
             val overflow = textWidth - (width - 2)
-            val period = Math.max(overflow * 0.5, 3.0)
-            val phase = Math.cos(2.0 * Math.PI * (System.currentTimeMillis() / 1000.0) / period)
+            val period = (overflow * 0.5).coerceAtLeast(3.0)
+            val phase = cos(2.0 * Math.PI * (System.currentTimeMillis() / 1000.0) / period)
             val t = Mth.sin((Math.PI / 2) * phase) / 2.0F + 0.5F
             drawText(g, font, x + 1 - (t * overflow).toInt(), textY, color)
         }
