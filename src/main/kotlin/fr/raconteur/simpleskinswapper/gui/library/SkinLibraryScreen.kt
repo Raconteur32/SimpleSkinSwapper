@@ -114,6 +114,11 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
     // Widgets
     private val watcher = LibraryFileWatcher { this.init() }
 
+    // Footer buttons (open folder / config / done): dimmed and inert while an overlay is
+    // open — they sit outside the overlay rect, where a click would reach the panel's
+    // click-away close instead of the button's own action.
+    private var footerButtons: List<Button> = emptyList()
+
     // ------------------------------------------------------------------
     // Init / layout
     // ------------------------------------------------------------------
@@ -305,23 +310,25 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
         val btnLeft = PAD
         val btnCenter = (this.width - bw) / 2
         val btnRight = this.width - bw - PAD
-        addRenderableWidget(
-            Button.builder(
-                Component.translatable("simpleskinswapper.screen.carousel.open_folder")
-            ) {
-                Blaze3D.openPath(FabricLoader.getInstance().gameDir.resolve("skins").toFile().toPath())
-            }.bounds(btnLeft, footerY, bw, 20).build()
-        )
-        addRenderableWidget(
-            Button.builder(
-                Component.translatable("simpleskinswapper.screen.carousel.config")
-            ) {
-                this.minecraft.gui.setScreen(YaclConfigScreen.create(this))
-            }.bounds(btnCenter, footerY, bw, 20).build()
-        )
-        addRenderableWidget(
-            Button.builder(CommonComponents.GUI_DONE) { onClose() }
-                .bounds(btnRight, footerY, bw, 20).build()
+        footerButtons = listOf(
+            addRenderableWidget(
+                Button.builder(
+                    Component.translatable("simpleskinswapper.screen.carousel.open_folder")
+                ) {
+                    Blaze3D.openPath(FabricLoader.getInstance().gameDir.resolve("skins").toFile().toPath())
+                }.bounds(btnLeft, footerY, bw, 20).build()
+            ),
+            addRenderableWidget(
+                Button.builder(
+                    Component.translatable("simpleskinswapper.screen.carousel.config")
+                ) {
+                    this.minecraft.gui.setScreen(YaclConfigScreen.create(this))
+                }.bounds(btnCenter, footerY, bw, 20).build()
+            ),
+            addRenderableWidget(
+                Button.builder(CommonComponents.GUI_DONE) { onClose() }
+                    .bounds(btnRight, footerY, bw, 20).build()
+            )
         )
 
         // Category creation lives in the tab strip itself (add-category entry, drawn and
@@ -525,6 +532,10 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
         // scissors and slots are never a frame behind the cursor.
         band.refreshWidgets()
         grid.updateCardPositions(mouseX, mouseY)
+        // Footer affordance follows the overlay state every frame (pruneClosed above
+        // keeps anyOpen current): inactive vanilla buttons render dimmed, refuse clicks
+        // and drop out of keyboard focus traversal.
+        footerButtons.forEach { it.active = !overlays.anyOpen }
 
         // Front pass of the strip: over the page normally; with an overlay open it renders
         // before the widgets so the panel covers it instead of the tab drawing over it.

@@ -1,5 +1,6 @@
 package fr.raconteur.simpleskinswapper.gui.library
 
+import fr.raconteur.simpleskinswapper.ModLog
 import fr.raconteur.simpleskinswapper.changeskin.AccountSkinFetcher
 import fr.raconteur.simpleskinswapper.gui.EdgeSafeButtonWidget
 import fr.raconteur.simpleskinswapper.SkinType
@@ -12,6 +13,7 @@ import net.minecraft.resources.Identifier
 import net.fabricmc.loader.api.FabricLoader
 import fr.raconteur.simpleskinswapper.library.SkinRecord
 import java.io.File
+import java.io.IOException
 import fr.raconteur.simpleskinswapper.SkinTextureLoader
 
 /**
@@ -46,7 +48,7 @@ class SkinAddPanel(
     init {
         fromFileButton = EdgeSafeButtonWidget(0, 0, 100, FIELD_HEIGHT + 2,
             Component.translatable("simpleskinswapper.screen.add.from_file")
-        ) { parent.pickSkinFile { file -> stage(file, null, file.nameWithoutExtension) } }
+        ) { parent.pickSkinFile { file -> stageFromFile(file) } }
         addChild(fromFileButton)
 
         usernameField = EditBox(
@@ -118,11 +120,42 @@ class SkinAddPanel(
     private fun stagingFile(): File =
         FabricLoader.getInstance().gameDir.resolve(".simpleskinswapper-add-staging.png").toFile()
 
-    /** Drops the staged skin (the staging file is temporary by design). */
+    /** Drops the staged skin (the staging file is temporary by design). The containment
+     *  guard makes that contract hold even if a future source stages by reference again:
+     *  only a file inside the game directory is ever deletable here. */
     private fun cleanupStaging() {
-        stagedFile?.delete()
+        stagedFile?.let { file ->
+            if (file.canonicalPath.startsWith(gameDirPrefix())) file.delete()
+        }
         stagedFile = null
         stagedTextureId = null
+    }
+
+    /** The game directory's canonical path with a trailing separator, so a sibling path
+     *  that merely shares a name prefix is not mistaken for a child. */
+    private fun gameDirPrefix(): String =
+        FabricLoader.getInstance().gameDir.toFile().canonicalPath + File.separator
+
+    /** Copies the picked file into the mod-owned staging file and stages that copy —
+     *  never the original: the overlay's close path deletes the staged file, and the
+     *  picked file may sit anywhere on the user's disk (or in the skins folder itself,
+     *  where deleting it would read as an external library deletion). */
+    private fun stageFromFile(picked: File) {
+        val bytes = try {
+            picked.readBytes()
+        } catch (e: IOException) {
+            ModLog.LOGGER.warn("Could not read picked skin: {}", e.message)
+            addError = Component.translatable("simpleskinswapper.screen.add.error_unreadable")
+            return
+        }
+        try {
+            stagingFile().writeBytes(bytes)
+        } catch (e: IOException) {
+            ModLog.LOGGER.warn("Could not write staging copy: {}", e.message)
+            addError = Component.translatable("simpleskinswapper.screen.add.error_unreadable")
+            return
+        }
+        stage(stagingFile(), null, picked.nameWithoutExtension)
     }
 
     /** Stages a skin for the preview: pre-selects the model (from the account's texture
