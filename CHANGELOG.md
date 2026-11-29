@@ -1,3 +1,11 @@
+# 0.13.0
+
+- Minecraft 26.4 support
+- Skin files dropped into the skins folder are now ingested instead of ignored: detected when the library or wheel opens, reconciled live while the library screen is open, with originals preserved in User Files/
+- SkinShuffle-imported skins are no longer stranded as invisible orphans: they land in the registry through the same reconciliation
+- Fixed the add-skin overlay deleting the picked skin's original file when the panel was closed without confirming (cancel, Escape, or clicking away): the overlay stages a mod-owned copy instead
+- The library footer buttons (open folder, config, done) are now disabled while an overlay is open, so a stray click can't slip past the panel
+
 # 0.12.0
 
 - Skins can be reordered directly on the skin wheel: press a sector, drag it outward, the wheel reflows live, click to drop it in place
