@@ -18,8 +18,14 @@ object SkinShuffleCompat {
     @Volatile
     private var awaitingSkinRefresh = false
 
+    /**
+     * The handshake alone is unreliable: the Paper plugin sends it once, ~1 s after join, and
+     * Paper silently drops it if the client has not registered the channel yet (slow join).
+     * The server's own channel registration also tells us it accepts SkinRefreshPayload.
+     */
     @JvmStatic
-    fun isInstalledOnServer(): Boolean = pluginPresent
+    fun isInstalledOnServer(): Boolean =
+        pluginPresent || ClientPlayNetworking.canSend(SkinRefreshPayload.PACKET_ID)
 
     @JvmStatic
     fun consumeAwaitingSkinRefresh(): Boolean {
