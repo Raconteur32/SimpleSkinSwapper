@@ -117,7 +117,7 @@ class SkinDetailPanel(
         fileNameField.setValue(e.baseName)
         displayNameField.setValue(e.globalName ?: "")
         categoryNameField.setValue(e.categoryName ?: "")
-        categoryNameField.visible = inCategory
+        categoryNameField.setVisible(inCategory)
     }
 
     // ------------------------------------------------------------------

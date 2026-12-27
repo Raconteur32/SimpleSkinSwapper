@@ -9,8 +9,8 @@ All supported Minecraft versions are built from a single source tree using [Ston
 | `1.21.11`   | 1.21.11   | 21   | Mojang mappings applied by loom |
 | `26.1.2`    | 26.1.2    | 25   | unobfuscated |
 | `26.2`      | 26.2      | 25   | |
-| `26.3`      | 26.3      | 25 | active/VCS version. ModMenu 21.0.0-beta.1 (declares 26.3-rc-1) runs in the dev runtime. The run config forces `SDL_VIDEODRIVER=x11` on Linux: the new SDL windowing fails EGL init on native Wayland (override by setting the var yourself) |
-| `26.4`      | 26.4-pre-2 | 25 | pre-release target; `deps.minecraft` bumps to `26.4` at release, which also becomes the active/VCS version. The SDL note above applies (built `>=26.3`) |
+| `26.3`      | 26.3      | 25 | ModMenu 21.0.0-beta.1 (declares 26.3-rc-1) runs in the dev runtime. The run config forces `SDL_VIDEODRIVER=x11` on Linux: the new SDL windowing fails EGL init on native Wayland (override by setting the var yourself) |
+| `26.4`      | 26.4.1    | 25 | active/VCS version. Built against 26.4.1; `mod.mc_dep` (`~26.4-`) also covers 26.4. The SDL note above applies (built `>=26.3`) |
 
 ## Common tasks
 

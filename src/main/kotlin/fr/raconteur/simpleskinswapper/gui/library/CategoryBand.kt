@@ -4,7 +4,7 @@ import fr.raconteur.simpleskinswapper.gui.EdgeSafeButtonWidget
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.EditBox
 import net.minecraft.network.chat.Component
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
 import fr.raconteur.simpleskinswapper.library.SkinCategoryPalette
 
 /**
@@ -53,10 +53,10 @@ internal class CategoryBand(private val screen: SkinLibraryScreen) {
         val category = screen.selectedCategory
         val by = y()
         val expandedNow = category != null && expanded
-        nameField.visible = expandedNow && by + 24 >= screen.gridTop
-        wheelsMinus.visible = expandedNow && by + 44 >= screen.gridTop
-        wheelsPlus.visible = expandedNow && by + 44 >= screen.gridTop
-        deleteButton.visible = expandedNow && by + 44 >= screen.gridTop
+        nameField.setVisible(expandedNow && by + 24 >= screen.gridTop)
+        wheelsMinus.setVisible(expandedNow && by + 44 >= screen.gridTop)
+        wheelsPlus.setVisible(expandedNow && by + 44 >= screen.gridTop)
+        deleteButton.setVisible(expandedNow && by + 44 >= screen.gridTop)
         if (expandedNow) {
             // Two-column layout verified by the layout_check script: swatches left,
             // name field and wheel stepper right, delete at the far right — no overlaps.
@@ -142,7 +142,7 @@ internal class CategoryBand(private val screen: SkinLibraryScreen) {
         // border) and uses the same pre-darkened sprite as idle cards, so the transparent
         // corners stay untinted.
         val left = screen.gridLeft()
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SkinLibraryScreen.CARD_SPRITE_ACCESS, left, by, screen.gridRight() - left, height(true))
+        graphics.blitSprite(GuiPipeline.TEXTURED, SkinLibraryScreen.CARD_SPRITE_ACCESS, left, by, screen.gridRight() - left, height(true))
         val arrow = if (expanded) "▾" else "▸"
         val wheelsLabel = Component.translatable("simpleskinswapper.screen.library.wheels").string
         graphics.text(client.font, Component.nullToEmpty("$arrow ${category.name} · $entriesCount · ${category.maxWheels} $wheelsLabel"), left + 8, by + (BAND_COLLAPSED_H - client.font.lineHeight) / 2, 0xFFFFFFFF.toInt())

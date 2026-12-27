@@ -21,11 +21,11 @@ class EdgeSafeButtonWidget(
 ) : Button(x, y, width, height, message, onPress, Button.DEFAULT_NARRATION) {
 
 //? if <26.4 {
-    override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-//?} else {
-/*    override fun extractContents(graphics: GuiGraphicsExtractor) {
+    /*override fun extractContents(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+*///?} else {
+    override fun extractContents(graphics: GuiGraphicsExtractor) {
 
-*///?}
+//?}
         extractDefaultSprite(graphics)
         drawLabel(graphics)
     }

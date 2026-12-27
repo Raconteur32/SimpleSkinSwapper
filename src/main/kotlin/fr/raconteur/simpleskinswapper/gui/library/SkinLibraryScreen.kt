@@ -14,7 +14,7 @@ import net.minecraft.client.gui.screens.Screen
 import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.client.input.CharacterEvent
 import net.minecraft.client.input.KeyEvent
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.network.chat.CommonComponents
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.Identifier
@@ -507,13 +507,13 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
     // ------------------------------------------------------------------
 
 //? if <26.4 {
-    override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-//?} else {
-/*    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+    /*override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+*///?} else {
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
         val mouseX = graphics.mouseX()
         val mouseY = graphics.mouseY()
         val delta = graphics.partialTicks()
-*///?}
+//?}
         graphics.fill(0, 0, this.width, this.height, 0x66000000)
 
         // Fully-closed overlays are unregistered outside of their own render pass.
@@ -549,10 +549,10 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
         drawStripFrontPass(graphics, mouseX, mouseY, beforeWidgets = true)
 
 //? if <26.4 {
-        super.extractRenderState(graphics, mouseX, mouseY, delta)
-//?} else {
-/*        super.extractRenderState(graphics)
-*///?}
+        /*super.extractRenderState(graphics, mouseX, mouseY, delta)
+*///?} else {
+        super.extractRenderState(graphics)
+//?}
 
         drawStripFrontPass(graphics, mouseX, mouseY, beforeWidgets = false)
 
@@ -562,10 +562,10 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
             val dragged = grid.reorderDraggingCard
             if (dragged != null) {
 //? if <26.4 {
-                dragged.extractRenderState(graphics, mouseX, mouseY, delta)
-//?} else {
-/*                dragged.extractRenderState(graphics)
-*///?}
+                /*dragged.extractRenderState(graphics, mouseX, mouseY, delta)
+*///?} else {
+                dragged.extractRenderState(graphics)
+//?}
             }
 
             // Title, top-left, on the same text line as the header buttons (vanilla centers
@@ -1121,13 +1121,13 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
 
         /** The tab-strip frame sprite as a panel: full color when lit, darkened otherwise. */
         private fun drawBookPanel(graphics: GuiGraphicsExtractor, x: Int, y: Int, w: Int, h: Int, lit: Boolean) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, TAB_SPRITE, x, y, w, h)
+            graphics.blitSprite(GuiPipeline.TEXTURED, TAB_SPRITE, x, y, w, h)
             if (!lit) graphics.fill(x, y, x + w, y + h, 0x66000000)
         }
 
         /** The main grid page: the custom book-page texture (no search icon), full color. */
         private fun drawPagePanel(graphics: GuiGraphicsExtractor, x: Int, y: Int, w: Int, h: Int) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, PAGE_SPRITE, x, y, w, h)
+            graphics.blitSprite(GuiPipeline.TEXTURED, PAGE_SPRITE, x, y, w, h)
         }
 
         /** The clickable-recipe frame wrapped around a skin card (highlight variant on hover). */
@@ -1135,7 +1135,7 @@ class SkinLibraryScreen(private val parent: Screen?) : Screen(Component.translat
             // Idle: the dedicated darkened sprite (grayscale of the tab-zone look, transparent
             // corners preserved). Hovered: the full-color sprite, like a selected tab.
             val sprite = if (hovered) CARD_HOVER_SPRITE else CARD_SPRITE_ACCESS
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, w, h)
+            graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, w, h)
         }
 
         private const val WHEEL_SIZE = 10

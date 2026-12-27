@@ -28,5 +28,5 @@
 
 ## 5. Follow-up at 26.4 release (not part of this change's completion)
 
-- [ ] 5.1 Watch for a 26.4 pre-release refresh (rc/final) that changes coordinates (Fabric API, ModMenu leaving alpha) and bump deliberately if the build breaks.
-- [ ] 5.2 When 26.4 releases: set `deps.minecraft = "26.4"`, switch active/VCS version to `26.4` in a separate commit (`Set active project to 26.4` + `vcsVersion`), update DEV.md table note.
+- [x] 5.1 Watch for a 26.4 pre-release refresh (rc/final) that changes coordinates (Fabric API, ModMenu leaving alpha) and bump deliberately if the build breaks.
+- [x] 5.2 When 26.4 releases: set `deps.minecraft = "26.4"`, switch active/VCS version to `26.4` in a separate commit (`Set active project to 26.4` + `vcsVersion`), update DEV.md table note. Done directly against 26.4.1: `deps.minecraft` → `26.4.1`, fabric_api → `0.170.1+26.4.1`, ModMenu → `22.0.0-rc.3`, YACL unchanged. The switch needed the `RenderPipeline` package rule rewritten as a single two-sided condition (`renderpearl` is 26.3-only).

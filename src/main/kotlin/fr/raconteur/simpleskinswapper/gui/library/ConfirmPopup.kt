@@ -5,7 +5,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.network.chat.CommonComponents
 import net.minecraft.network.chat.Component
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
 
 /**
  * The shared destructive-action confirmation popup: dimmed backdrop, centered box,
@@ -103,7 +103,7 @@ internal class ConfirmPopup(
         val bx = w / 2 - boxW / 2
         val by = h / 2 - boxH / 2
         // Same surface as the detail overlay: the mod's card nine-slice sprite, lit.
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SkinLibraryScreen.CARD_SPRITE_ACCESS, bx, by, boxW, boxH)
+        graphics.blitSprite(GuiPipeline.TEXTURED, SkinLibraryScreen.CARD_SPRITE_ACCESS, bx, by, boxW, boxH)
 
         val lineHeight = client.font.lineHeight
         var ly = by + PAD
@@ -127,10 +127,10 @@ internal class ConfirmPopup(
             widget.setX(btnX)
             widget.setY(buttonY)
 //? if <26.4 {
-            widget.extractRenderState(graphics, mouseX, mouseY, delta)
-//?} else {
-/*            widget.extractRenderState(graphics)
-*///?}
+            /*widget.extractRenderState(graphics, mouseX, mouseY, delta)
+*///?} else {
+            widget.extractRenderState(graphics)
+//?}
             btnX += BUTTON_W + gap
         }
     }

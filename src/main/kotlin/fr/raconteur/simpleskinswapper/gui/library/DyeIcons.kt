@@ -1,7 +1,7 @@
 package fr.raconteur.simpleskinswapper.gui.library
 
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.resources.Identifier
 
 /**
@@ -16,6 +16,6 @@ internal object DyeIcons {
         Identifier.fromNamespaceAndPath("simpleskinswapper", "dye/$dyeName")
 
     fun draw(graphics: GuiGraphicsExtractor, dyeName: String, x: Int, y: Int, size: Int) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, spriteId(dyeName), x, y, size, size)
+        graphics.blitSprite(GuiPipeline.TEXTURED, spriteId(dyeName), x, y, size, size)
     }
 }

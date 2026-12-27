@@ -3,7 +3,7 @@ plugins {
 	kotlin("jvm") version "2.4.10" apply false
 }
 
-stonecutter active "26.3"
+stonecutter active "26.4"
 
 // Pure symbol renames between the version APIs, applied textually when generating
 // the per-version sources. Written as replace(<old form>, <new form>) inside a
@@ -17,11 +17,9 @@ stonecutter parameters {
 	replacements {
 		// 26.4 wave — 26.4 dropped the mouse/delta parameters from the whole extract*
 		// render pipeline: GuiGraphicsExtractor now carries them (mouseX()/mouseY()/
-		// partialTicks()). The VCS keeps the 26.3 forms (it IS the 26.3 source); every
-		// swap below finds the 26.3 form on the 26.4 tree and writes the 26.4 one, and
-		// no-ops on the older trees (whose text never contains the new form). Same
-		// pattern for the texture API, the widget visibility accessors and the pipeline
-		// package moves.
+		// partialTicks()). The VCS carries the 26.4 forms; every swap below writes the
+		// 26.3 form back on the older trees. Same pattern for the texture API, the widget
+		// visibility accessors and the GUI pipeline constants.
 		string(current.parsed >= "26.4") {
 			// --- Textures: DynamicTexture/TextureManager.register became
 			// TextureResources.from2dImage + ExternalTextureProvider/registerProvider.
@@ -35,13 +33,11 @@ stonecutter parameters {
 				"client.textureManager.registerProvider(id, ExternalTextureProvider(texture))"
 			)
 
-			// --- RenderPipeline (the class) left renderpearl for blaze3d again in 26.4,
-			// and the RenderPipelines registry moved under .renderer.pipeline while the
+			// --- The RenderPipelines registry moved under .renderer.pipeline while the
 			// GUI pipelines became GuiPipeline constants (RenderPipelines keeps only the
 			// parameter factories). The import swap covers every file that carried it:
 			// all their GUI/GUI_TEXTURED uses resolve through GuiPipeline now. GuiPipeline
-			// has no other occurrence in the source, so the below-threshold no-op is safe.
-			replace("com.mojang.renderpearl.api.pipeline.RenderPipeline", "com.mojang.blaze3d.pipeline.RenderPipeline")
+			// has no other occurrence in the source, so the below-threshold swap is safe.
 			replace("import net.minecraft.client.renderer.RenderPipelines", "import net.minecraft.client.gui.GuiPipeline")
 			replace("RenderPipelines.GUI_TEXTURED", "GuiPipeline.TEXTURED")
 			// The SectorFillRenderState pipeline() override: its abstract type switched to
@@ -56,24 +52,6 @@ stonecutter parameters {
 			replace(".visible = expandedNow && by + 24 >= screen.gridTop", ".setVisible(expandedNow && by + 24 >= screen.gridTop)")
 			replace(".visible = expandedNow && by + 44 >= screen.gridTop", ".setVisible(expandedNow && by + 44 >= screen.gridTop)")
 			replace(".visible = inCategory", ".setVisible(inCategory)")
-		}
-
-		// RenderPipeline (the class) left renderpearl for blaze3d again in 26.4, and the
-		// RenderPipelines registry moved under .renderer.pipeline. String swaps: on the
-		// matching trees the old form is found and rewritten to the new one; below the
-		// threshold the new form is absent, so they no-op.
-		string(current.parsed >= "26.4") {
-			replace("com.mojang.renderpearl.api.pipeline.RenderPipeline", "com.mojang.blaze3d.pipeline.RenderPipeline")
-			// The RenderPipelines import becomes the GuiPipeline import on every file that
-			// carried it: all their GUI/GUI_TEXTURED uses resolve through GuiPipeline now.
-			replace("import net.minecraft.client.renderer.RenderPipelines", "import net.minecraft.client.gui.GuiPipeline")
-			// The GUI pipelines became GuiPipeline constants in 26.4 (RenderPipelines keeps
-			// only the parameter factories). The VCS keeps the 26.3 forms — including the
-			// SectorFillRenderState pipeline() override, whose abstract type switched to
-			// GuiPipeline; the whole-signature swap handles both at once. GuiPipeline has
-			// no other occurrence in the source, so the below-threshold no-op is safe.
-			replace("RenderPipelines.GUI_TEXTURED", "GuiPipeline.TEXTURED")
-			replace("override fun pipeline(): RenderPipeline = RenderPipelines.GUI", "override fun pipeline(): GuiPipeline = GuiPipeline.DEFAULT")
 		}
 
 		// GuiGraphics was split into GuiGraphics/GuiGraphicsExtractor in 26.x.
@@ -135,13 +113,11 @@ stonecutter parameters {
 			replace("import net.minecraft.util.Util", "import com.mojang.blaze3d.Blaze3D")
 		}
 
-		// RenderPipeline moved to the renderpearl pipeline package in 26.3 (regex, not a
-		// string swap: the 26.4 wave swaps the same token the other way on its own trees,
-		// and two string swaps over one token would fight over application order).
-		regex(current.parsed >= "26.3") {
-			replace("(?!)x", "unused",
-				"com\\.mojang\\.renderpearl\\.api\\.pipeline\\.RenderPipeline",
-				"com.mojang.blaze3d.pipeline.RenderPipeline")
+		// RenderPipeline lived in the renderpearl package in 26.3 only: blaze3d before, and
+		// blaze3d again from 26.4. One rule with a two-sided condition — split across two
+		// thresholds, the rules fight over the same token.
+		string(current.parsed < "26.3" || current.parsed >= "26.4") {
+			replace("com.mojang.renderpearl.api.pipeline.RenderPipeline", "com.mojang.blaze3d.pipeline.RenderPipeline")
 		}
 
 		regex(current.parsed >= "26.3") {

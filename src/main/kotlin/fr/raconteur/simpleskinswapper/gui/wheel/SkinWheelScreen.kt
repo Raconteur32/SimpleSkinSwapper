@@ -126,11 +126,11 @@ class SkinWheelScreen(private val parent: Screen?) : Screen(Component.empty()) {
     override fun isPauseScreen(): Boolean = false
 
 //? if <26.4 {
-    override fun extractBackground(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-//?} else {
-/*    override fun extractBackground(context: GuiGraphicsExtractor) {
+    /*override fun extractBackground(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+*///?} else {
+    override fun extractBackground(context: GuiGraphicsExtractor) {
 
-*///?}
+//?}
         // No background — wheel is a transparent overlay
     }
 
@@ -139,13 +139,13 @@ class SkinWheelScreen(private val parent: Screen?) : Screen(Component.empty()) {
     // -------------------------------------------------------------------------
 
 //? if <26.4 {
-    override fun extractRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-//?} else {
-/*    override fun extractRenderState(context: GuiGraphicsExtractor) {
+    /*override fun extractRenderState(context: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+*///?} else {
+    override fun extractRenderState(context: GuiGraphicsExtractor) {
         val mouseX = context.mouseX()
         val mouseY = context.mouseY()
         val delta = context.partialTicks()
-*///?}
+//?}
         val cx = this.width / 2.0f
         val cy = this.height / 2.0f
 
@@ -195,15 +195,15 @@ class SkinWheelScreen(private val parent: Screen?) : Screen(Component.empty()) {
         drawDragSlice(context, cx, cy, mouseX, mouseY, base, atRest)
 
 //? if <26.4 {
-        super.extractRenderState(context, mouseX, mouseY, delta)
-//?} else {
-/*        super.extractRenderState(context)
-*///?}
+        /*super.extractRenderState(context, mouseX, mouseY, delta)
+*///?} else {
+        super.extractRenderState(context)
+//?}
 //? if <26.4 {
-        super.extractRenderState(context, mouseX, mouseY, delta)
-//?} else {
-/*        super.extractRenderState(context)
-*///?}
+        /*super.extractRenderState(context, mouseX, mouseY, delta)
+*///?} else {
+        super.extractRenderState(context)
+//?}
     }
 
     private fun drawEmptyState(
@@ -217,15 +217,15 @@ class SkinWheelScreen(private val parent: Screen?) : Screen(Component.empty()) {
             cx.toInt(), cy.toInt(), COLOR_TEXT
         )
 //? if <26.4 {
-        super.extractRenderState(context, mouseX, mouseY, delta)
-//?} else {
-/*        super.extractRenderState(context)
-*///?}
+        /*super.extractRenderState(context, mouseX, mouseY, delta)
+*///?} else {
+        super.extractRenderState(context)
+//?}
 //? if <26.4 {
-        super.extractRenderState(context, mouseX, mouseY, delta)
-//?} else {
-/*        super.extractRenderState(context)
-*///?}
+        /*super.extractRenderState(context, mouseX, mouseY, delta)
+*///?} else {
+        super.extractRenderState(context)
+//?}
     }
 
     /**

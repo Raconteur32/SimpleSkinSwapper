@@ -15,7 +15,7 @@ import net.minecraft.client.gui.navigation.FocusNavigationEvent
 import net.minecraft.client.input.CharacterEvent
 import net.minecraft.client.input.KeyEvent
 import net.minecraft.client.input.MouseButtonEvent
-import net.minecraft.client.renderer.RenderPipelines
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.network.chat.Component
 import net.minecraft.core.ClientAsset
 import net.minecraft.resources.Identifier
@@ -199,7 +199,7 @@ abstract class AbstractSkinOverlayPanel(
 
         val r = rect()
         // The big pseudo-card: same dark frame sprite as idle cards, nine-sliced to any size.
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SkinLibraryScreen.CARD_SPRITE_ACCESS, r[0], r[1], r[2], r[3])
+        graphics.blitSprite(GuiPipeline.TEXTURED, SkinLibraryScreen.CARD_SPRITE_ACCESS, r[0], r[1], r[2], r[3])
         if (progress < 0.999f) return
 
         val t = targetRect()
@@ -211,10 +211,10 @@ abstract class AbstractSkinOverlayPanel(
         for (child in panelChildren) {
             if (child !is AbstractWidget) continue
 //? if <26.4 {
-            child.extractRenderState(graphics, mouseX, mouseY, delta)
-//?} else {
-/*            child.extractRenderState(graphics)
-*///?}
+            /*child.extractRenderState(graphics, mouseX, mouseY, delta)
+*///?} else {
+            child.extractRenderState(graphics)
+//?}
         }
     }
 
@@ -222,14 +222,14 @@ abstract class AbstractSkinOverlayPanel(
     protected fun drawSwitch(graphics: GuiGraphicsExtractor, t: IntArray, skinType: SkinType) {
         val s = switchRect(t)
         // Body: the darkened card frame sprite, a thin rectangle.
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SkinLibraryScreen.CARD_SPRITE_ACCESS, s[0], s[1], s[2], s[3])
+        graphics.blitSprite(GuiPipeline.TEXTURED, SkinLibraryScreen.CARD_SPRITE_ACCESS, s[0], s[1], s[2], s[3])
         // Heads OUTSIDE the switch, one on each side, always visible: the option sits on
         // the side the knob must slide to (Steve = wide on the left, Alex = slim on the right).
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HEAD_WIDE_SPRITE, s[0] - HEAD_GAP - HEAD, s[1] + (s[3] - HEAD) / 2, HEAD, HEAD)
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, HEAD_SLIM_SPRITE, s[0] + s[2] + HEAD_GAP, s[1] + (s[3] - HEAD) / 2, HEAD, HEAD)
+        graphics.blitSprite(GuiPipeline.TEXTURED, HEAD_WIDE_SPRITE, s[0] - HEAD_GAP - HEAD, s[1] + (s[3] - HEAD) / 2, HEAD, HEAD)
+        graphics.blitSprite(GuiPipeline.TEXTURED, HEAD_SLIM_SPRITE, s[0] + s[2] + HEAD_GAP, s[1] + (s[3] - HEAD) / 2, HEAD, HEAD)
         // Knob: the full-color square overlay, sliding toward the active side's head.
         val kx = if (skinType == SkinType.CLASSIC) s[0] - 4 else s[0] + s[2] - SWITCH_KNOB + 4
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SkinLibraryScreen.SWITCH_KNOB_SPRITE_ACCESS, kx, s[1] + (s[3] - SWITCH_KNOB) / 2, SWITCH_KNOB, SWITCH_KNOB)
+        graphics.blitSprite(GuiPipeline.TEXTURED, SkinLibraryScreen.SWITCH_KNOB_SPRITE_ACCESS, kx, s[1] + (s[3] - SWITCH_KNOB) / 2, SWITCH_KNOB, SWITCH_KNOB)
     }
 
     /** Renders the preview the same way the cards do, with the drag rotate feel. */
@@ -373,13 +373,13 @@ abstract class AbstractSkinOverlayPanel(
     final override fun updateWidgetNarration(output: NarrationElementOutput) = defaultButtonNarrationText(output)
 
 //? if <26.4 {
-    final override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
-//?} else {
-/*    final override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
+    /*final override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+*///?} else {
+    final override fun extractWidgetRenderState(graphics: GuiGraphicsExtractor) {
         val mouseX = graphics.mouseX()
         val mouseY = graphics.mouseY()
         val delta = graphics.partialTicks()
-*///?}
+//?}
         renderShell(graphics, mouseX, mouseY, delta)
     }
 

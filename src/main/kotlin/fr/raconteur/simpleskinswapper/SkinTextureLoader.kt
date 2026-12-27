@@ -2,7 +2,8 @@ package fr.raconteur.simpleskinswapper
 
 import com.mojang.blaze3d.platform.NativeImage
 import net.minecraft.client.Minecraft
-import net.minecraft.client.renderer.texture.DynamicTexture
+import net.minecraft.client.renderer.texture.ExternalTextureProvider
+import net.minecraft.client.renderer.texture.TextureResources
 import net.minecraft.resources.Identifier
 import java.io.File
 import java.io.IOException
@@ -36,10 +37,10 @@ object SkinTextureLoader {
 
                 val id = Identifier.fromNamespaceAndPath(SimpleSkinSwapper.MOD_ID, textureId)
                 val client = Minecraft.getInstance()
-                val texture = DynamicTexture(
+                val texture = TextureResources.from2dImage(
                     { "${SimpleSkinSwapper.MOD_ID}:$textureId" }, image
                 )
-                client.textureManager.register(id, texture)
+                client.textureManager.registerProvider(id, ExternalTextureProvider(texture))
                 return id
             }
         } catch (e: IOException) {
